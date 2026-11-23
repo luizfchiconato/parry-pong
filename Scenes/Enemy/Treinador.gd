@@ -72,6 +72,7 @@ func _on_giant_bullet_timer_timeout():
 	Global.game_controller.add_2d_scene_child(ball)
 	var return_tween = create_tween()
 	return_tween.tween_property(self, "modulate", original_modulate, 0.1)
+	#$GiantBulletTimer.start()
 	
 
 func createBall() -> GiantBullet:
@@ -83,7 +84,7 @@ func createBall() -> GiantBullet:
 
 func allow_giant_balls():
 	_on_giant_bullet_timer_timeout()
-	$GiantBulletTimer.autostart = true
+	#$GiantBulletTimer.autostart = true
 	$GiantBulletTimer.start()
 
 func _on_bullet_timer_timeout():

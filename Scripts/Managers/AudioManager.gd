@@ -85,7 +85,7 @@ func play_sound(audiostream, offset : float, volume : float = -10, pitch: float 
 		stream = audiostream
 	if (audiostream is Array):
 		var rng = RandomNumberGenerator.new()
-		stream = audiostream[rng.randf_range(0, audiostream.size() - 1)]
+		stream = audiostream[rng.randf_range(0, audiostream.size())]
 	
 	if(audioStreams.size() == 0):
 		initiate_audio_stream()
