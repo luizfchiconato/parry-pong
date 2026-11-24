@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://bmtog3x5lg247"]
+
+[ext_resource type="Texture2D" uid="uid://c7rx5y5bnb3ph" path="res://Art/Icons/LunnLogo.png" id="1_2bt0q"]
+[ext_resource type="Texture2D" uid="uid://fulbm7ixnr21" path="res://Art/Icons/LunnStars.png" id="2_3rrkx"]
+[ext_resource type="Texture2D" uid="uid://bvl4k0y2ahs1y" path="res://Art/Icons/MisterSol.jpg" id="3_yufnq"]
+[ext_resource type="FontFile" uid="uid://lp84huk0r3ja" path="res://Art/Fonts/RockSalt-Regular.ttf" id="4_rpk8b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhvx8"]
+atlas = ExtResource("2_3rrkx")
+region = Rect2(0, 0, 480, 480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox651"]
+atlas = ExtResource("2_3rrkx")
+region = Rect2(480, 0, 480, 480)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_emb0l"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhvx8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox651")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_emb0l"]
+font = ExtResource("4_rpk8b")
+font_size = 72
+
+[node name="SlideCreditos" type="Control" unique_id=559262087]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=653852596]
+layout_mode = 0
+offset_right = 1158.0
+offset_bottom = 644.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=468638952]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=745770778]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="CenterContainer/HBoxContainer/VBoxContainer" unique_id=941747901]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/HBoxContainer/VBoxContainer/Control" unique_id=1414425991]
+position = Vector2(-276.43945, -26.267029)
+scale = Vector2(0.50840676, 0.60010004)
+texture = ExtResource("1_2bt0q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CenterContainer/HBoxContainer/VBoxContainer/Control" unique_id=1889212573]
+position = Vector2(-276.43958, -1.2670288)
+scale = Vector2(0.9464061, 0.63612247)
+sprite_frames = SubResource("SpriteFrames_emb0l")
+autoplay = "default"
+frame_progress = 0.50523156
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=554894453]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="CenterContainer/HBoxContainer/VBoxContainer2" unique_id=368831886]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="CenterContainer/HBoxContainer/VBoxContainer2/Control2" unique_id=826442414]
+position = Vector2(235.02734, -74)
+scale = Vector2(0.36443317, 0.36443317)
+texture = ExtResource("3_yufnq")
+
+[node name="Label" type="Label" parent="CenterContainer/HBoxContainer/VBoxContainer2/Control2" unique_id=1989523268]
+layout_mode = 0
+offset_left = 0.027404785
+offset_top = -20.999985
+offset_right = 476.0274
+offset_bottom = 150.00002
+text = "Mister Sol"
+label_settings = SubResource("LabelSettings_emb0l")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -13,6 +13,10 @@
 [ext_resource type="Script" uid="uid://btjqta7rkxi0m" path="res://Scenes/MainMenu/InitialMenu/slides/slide_godot.gd" id="8_jaxlu"]
 [ext_resource type="Script" uid="uid://dr3hucclhenbe" path="res://Scenes/MainMenu/addons/splash_screen_wizard/transitions/slide_transition_fade.gd" id="9_u68ve"]
 [ext_resource type="PackedScene" uid="uid://b4n6q82xkiwtn" path="res://Scenes/MainMenu/InitialMenu/slide_cachorro_gigante.tscn" id="10_s3j0k"]
+[ext_resource type="Resource" uid="uid://bwtu65ohpbto5" path="res://Resources/SlideFadeIn.tres" id="12_tbgmv"]
+[ext_resource type="PackedScene" uid="uid://bmtog3x5lg247" path="res://Scenes/MainMenu/InitialMenu/slides/slide_creditos.tscn" id="13_ld8ur"]
+[ext_resource type="Resource" uid="uid://c02eur212posi" path="res://Resources/SlideFadeOut.tres" id="13_ys4u7"]
+[ext_resource type="Script" uid="uid://bxao1sofaeiak" path="res://Scenes/MainMenu/InitialMenu/slides/slide_creditos.gd" id="14_xbejx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8xhda"]
 font_size = 56
@@ -361,17 +365,6 @@ animations = [{
 "speed": 36.0
 }]
 
-[sub_resource type="Resource" id="Resource_skv6c"]
-script = ExtResource("9_u68ve")
-duration = 0.75
-transition_type = 8
-
-[sub_resource type="Resource" id="Resource_js15x"]
-script = ExtResource("9_u68ve")
-fade_type = 1
-duration = 0.75
-transition_type = 7
-
 [sub_resource type="Resource" id="Resource_fgivj"]
 script = ExtResource("9_u68ve")
 duration = 0.75
@@ -482,10 +475,17 @@ skippable = true
 [node name="SlideGodot" parent="SplashScreen" unique_id=1826422793 instance=ExtResource("7_qjbut")]
 layout_mode = 1
 script = ExtResource("8_jaxlu")
-transition_in = SubResource("Resource_skv6c")
-transition_out = SubResource("Resource_js15x")
+transition_in = ExtResource("12_tbgmv")
+transition_out = ExtResource("13_ys4u7")
 duration = 2.0
 skippable = true
+
+[node name="SlideCreditos" parent="SplashScreen" unique_id=559262087 instance=ExtResource("13_ld8ur")]
+layout_mode = 1
+script = ExtResource("14_xbejx")
+transition_in = ExtResource("12_tbgmv")
+transition_out = ExtResource("13_ys4u7")
+duration = 2.0
 
 [node name="SlideCachorroGigante" parent="SplashScreen" unique_id=1934929129 instance=ExtResource("10_s3j0k")]
 layout_mode = 1
@@ -505,4 +505,4 @@ skippable = true
 [connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/LevelSelector" to="MainMenu" method="_on_load_game_pressed"]
 [connection signal="pressed" from="MainMenu/CenterContainer/VBoxContainer/Quit" to="MainMenu" method="_on_quit_pressed"]
 [connection signal="finished" from="SplashScreen" to="MainMenu" method="_on_splash_screen_finished"]
-[connection signal="finished" from="SplashScreen/SlideDisclaimer" to="MainMenu" method="_on_slide_disclaimer_finished"]
+[connection signal="finished" from="SplashScreen/SlideGodot" to="MainMenu" method="_on_slide_disclaimer_finished"]
