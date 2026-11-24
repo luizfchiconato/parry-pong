@@ -6,6 +6,7 @@ var death_number = 0
 
 # Called whensss the node enters the scene tree for the first time.
 func _ready():
+	MusicManager.set_active_stream(0)
 	if ($Scene/TileMapBig != null):
 		$Scene/TileMapBig.visible = false
 		$Scene/TileMapSmall.tile_set.set_physics_layer_collision_layer(1, 1)
@@ -28,6 +29,14 @@ func _on_enemy_died():
 			if grandson is EnemyMain or grandson is LifeRacket or grandson is PaintSlime:
 				grandson.increment_death_number()
 
+	var enemies = 0
+	for child in get_children():
+		for grandson in child.get_children():
+			if grandson is EnemyMain and grandson.isAvailable():
+				enemies = enemies + 1
+	if (enemies > 3):
+		MusicManager.set_active_stream(1)
+	
 	var allDied = true
 	for child in get_children():
 		for grandson in child.get_children():

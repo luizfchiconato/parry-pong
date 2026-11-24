@@ -33,6 +33,7 @@ AudioManager="*res://Scripts/Managers/AudioManager.gd"
 Global="*res://Global.gd"
 LevelManager="*res://Scenes/LevelManager.gd"
 GlobalSound="*uid://cyvg0nw75o14b"
+MusicManager="*uid://cdfa4mxv3omwd"
 
 [display]
 

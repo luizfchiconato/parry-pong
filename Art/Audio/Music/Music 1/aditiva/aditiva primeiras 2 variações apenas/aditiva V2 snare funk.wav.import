@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c4po43w187b4h"
+path="res://.godot/imported/aditiva V2 snare funk.wav-ae59340ee1aa3892e7296b83b8d8fa6e.sample"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/aditiva/aditiva primeiras 2 variações apenas/aditiva V2 snare funk.wav"
+dest_files=["res://.godot/imported/aditiva V2 snare funk.wav-ae59340ee1aa3892e7296b83b8d8fa6e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

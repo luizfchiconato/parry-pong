@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://lln0ad01pqiw"
+path="res://.godot/imported/aditiva V2 peidmolhado.wav-a42d5a2714ac08fd4eb55cf563bbf690.sample"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/aditiva/aditiva primeiras 2 variações apenas/aditiva V2 peidmolhado.wav"
+dest_files=["res://.godot/imported/aditiva V2 peidmolhado.wav-a42d5a2714ac08fd4eb55cf563bbf690.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

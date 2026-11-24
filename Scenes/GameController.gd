@@ -19,7 +19,6 @@ func _ready():
 	change_gui_scene(first_gui_scene)
 	
 	music.connect("finished", Callable(self,"_on_loop_sound").bind(music))
-	# music.play()
 
 func change_gui_scene(new_scene: PackedScene, delete: bool = true, keep_running: bool = false):
 	# music.set_stream_paused(true)
@@ -49,7 +48,8 @@ func deload_current_2d_scene():
 
 func change_2d_scene(new_scene: PackedScene, delete: bool = true, keep_running: bool = false):
 	if (!music.playing):
-		music.playing = true
+		MusicManager.play_music_1()
+		#music.playing = true
 	deload_current_gui_scene()
 	if (current_2d_scene != null):
 		if delete:
@@ -84,7 +84,8 @@ func load_main_menu():
 	music.playing = false
 	change_gui_scene(MAIN_MENU)
 
-
+func get_game_music():
+	return music
 
 func _on_loop_sound(player):
 	music.set_stream_paused(false)

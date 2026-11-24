@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cc6jtx7gyvol4"
+path="res://.godot/imported/aditiva V2 perccano.wav-dab21c3d97d5fe65d5e9035a8910da97.sample"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/aditiva/aditiva primeiras 2 variações apenas/aditiva V2 perccano.wav"
+dest_files=["res://.godot/imported/aditiva V2 perccano.wav-dab21c3d97d5fe65d5e9035a8910da97.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

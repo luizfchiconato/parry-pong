@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://84gincswgeva"
+path="res://.godot/imported/part2-32compassos-51s.wav-fdb12c7472a3768fe484dd2fa151b79f.sample"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/part2-32compassos-51s.wav"
+dest_files=["res://.godot/imported/part2-32compassos-51s.wav-fdb12c7472a3768fe484dd2fa151b79f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

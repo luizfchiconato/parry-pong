@@ -4,34 +4,34 @@ extends Node
 #region New Code Region
 
 # const DASH = preload("res://Art/Audio/Effects/Dash.ogg")
-const DASH = preload("res://Art/Audio/Effects/lunn3/dash.ogg")
+const DASH = preload("res://Art/Audio/Effects/lunn4/dash.ogg")
 
 # const PLAYER_ATTACK_SWING = preload("res://Art/Audio/Effects/AttackSwing.ogg")
-const PLAYER_ATTACK_SWING = preload("res://Art/Audio/Effects/lunn3/swing.ogg")
-const PLAYER_HURT = preload("res://Art/Audio/Effects/lunn3/playerhit.ogg")
+const PLAYER_ATTACK_SWING = preload("res://Art/Audio/Effects/lunn4/swing.ogg")
+const PLAYER_HURT = preload("res://Art/Audio/Effects/lunn4/playerhit.ogg")
 
 # const COIN_PICK = preload("res://Art/Audio/Effects/coin_pick.ogg")
-const COIN_PICK = preload("res://Art/Audio/Effects/lunn3/pickupvida.ogg")
+const COIN_PICK = preload("res://Art/Audio/Effects/lunn4/pickupvida.ogg")
 
 #const SMALL_EXPLOSION = preload("res://Art/Audio/Effects/SmallExplosion.ogg")
-const ENEMY_SPUN = preload("res://Art/Audio/Effects/lunn3/dashparedemorte.ogg")
+const ENEMY_SPUN = preload("res://Art/Audio/Effects/lunn4/dashparedemorte.ogg")
 
-const WALL_SMASH_1 = preload("res://Art/Audio/Effects/lunn3/dashparedemorte.ogg")
-const WALL_SMASH_2 = preload("res://Art/Audio/Effects/lunn3/dashparedemorte.ogg")
+const WALL_SMASH_1 = preload("res://Art/Audio/Effects/lunn4/dashparedemorte.ogg")
+const WALL_SMASH_2 = preload("res://Art/Audio/Effects/lunn4/dashparedemorte.ogg")
 
 
 # const PLAYER_ATTACK_HIT = preload("res://Art/Audio/Effects/PongHit.ogg")
-const PLAYER_ATTACK_HIT = preload("res://Art/Audio/Effects/lunn3/raqueteimpacto.ogg")
-const PLAYER_ATTACK_HIT_BALLOON = preload("res://Art/Audio/Effects/lunn3/raquetebalão.ogg")
-const PLAYER_ATTACK_HIT_BOWLING = preload("res://Art/Audio/Effects/lunn3/bolicheraquet.ogg")
-const PLAYER_ATTACK_HIT_BASKET = preload("res://Art/Audio/Effects/lunn3/raquetebasquet.ogg")
+const PLAYER_ATTACK_HIT = preload("res://Art/Audio/Effects/lunn4/raqueteimpacto.ogg")
+const PLAYER_ATTACK_HIT_BALLOON = preload("res://Art/Audio/Effects/lunn4/raquetebalão.ogg")
+const PLAYER_ATTACK_HIT_BOWLING = preload("res://Art/Audio/Effects/lunn4/bolicheraquet.ogg")
+const PLAYER_ATTACK_HIT_BASKET = preload("res://Art/Audio/Effects/lunn4/raquetebasquet.ogg")
 
 # const BOWLING_FALL = preload("res://Art/Audio/Effects/BowlingFall.ogg")
-const BALLOON_HIT = preload("res://Art/Audio/Effects/lunn3/raquetebalão.ogg")
+const BALLOON_HIT = preload("res://Art/Audio/Effects/lunn4/raquetebalão.ogg")
 
 const BOWLING_EXPLODE = null
-const BALLOON_SPLASH = preload("res://Art/Audio/Effects/lunn3/balãosplash.ogg")
-const BASKET_BOUNCE = preload("res://Art/Audio/Effects/lunn3/bouncebasquete.ogg")
+const BALLOON_SPLASH = preload("res://Art/Audio/Effects/lunn4/balãosplash.ogg")
+const BASKET_BOUNCE = preload("res://Art/Audio/Effects/lunn4/bouncebasquete.ogg")
 const BASKET_EXPLODE = null
 
 const ENEMY_HIT = preload("res://Art/Audio/Effects/lunn/enemy_hit.ogg")
@@ -39,28 +39,28 @@ const ENEMY_HIT = preload("res://Art/Audio/Effects/lunn/enemy_hit.ogg")
 
 #const ENEMY_HIT_DEFAULT = preload("res://Art/Audio/Effects/VolleyHit.ogg")
 const ENEMY_HIT_DEFAULT = [
-	preload("res://Art/Audio/Effects/lunn3/enemyhit.ogg"),
-	preload("res://Art/Audio/Effects/lunn3/enemyhit2.ogg"),
+	preload("res://Art/Audio/Effects/lunn4/enemyhit.ogg"),
+	preload("res://Art/Audio/Effects/lunn4/enemyhit2.ogg"),
 ]
-const ENEMY_HIT_BOWLING = preload("res://Art/Audio/Effects/lunn3/bolichesplash.ogg")
+const ENEMY_HIT_BOWLING = preload("res://Art/Audio/Effects/lunn4/bolichesplash.ogg")
 
-const BOSS_SWOOSH = preload("res://Art/Audio/Effects/lunn3/soprocaldo.ogg")
-const BOSS_SPIT = preload("res://Art/Audio/Effects/lunn3/plopbolacaldo.ogg")
-const BOSS_STOMP = preload("res://Art/Audio/Effects/lunn3/AOEcaldo.ogg")
-const BOSS_EXPLODE = preload("res://Art/Audio/Effects/lunn3/explosãocaldo.ogg")
+const BOSS_SWOOSH = preload("res://Art/Audio/Effects/lunn4/soprocaldo.ogg")
+const BOSS_SPIT = preload("res://Art/Audio/Effects/lunn4/plopbolacaldo.ogg")
+const BOSS_STOMP = preload("res://Art/Audio/Effects/lunn4/AOEcaldo.ogg")
+const BOSS_EXPLODE = preload("res://Art/Audio/Effects/lunn4/explosãocaldo.ogg")
 const BOSS_TALK = null
 
-const SELECT_UI = preload("res://Art/Audio/Effects/lunn3/UIselect.ogg")
-const CLICK_UI = preload("res://Art/Audio/Effects/lunn3/UIclick.ogg")
+const SELECT_UI = preload("res://Art/Audio/Effects/lunn4/UIselect.ogg")
+const CLICK_UI = preload("res://Art/Audio/Effects/lunn4/UIclick.ogg")
 
 const WALL_BOUNCE = [
-	preload("res://Art/Audio/Effects/lunn3/bounceback 1.ogg"),
-	preload("res://Art/Audio/Effects/lunn3/bounceback 2.ogg"),
-	preload("res://Art/Audio/Effects/lunn3/bounceback 3.ogg"),
-	preload("res://Art/Audio/Effects/lunn3/bounceback 4.ogg")
+	preload("res://Art/Audio/Effects/lunn4/bounceback 1.ogg"),
+	preload("res://Art/Audio/Effects/lunn4/bounceback 2.ogg"),
+	preload("res://Art/Audio/Effects/lunn4/bounceback 3.ogg"),
+	preload("res://Art/Audio/Effects/lunn4/bounceback 4.ogg")
 ]
 
-const PLAYER_ATTACK_HIT_GIANT_BALL = preload("res://Art/Audio/Effects/lunn3/hitbolonacaldo.ogg")
+const PLAYER_ATTACK_HIT_GIANT_BALL = preload("res://Art/Audio/Effects/lunn4/hitbolonacaldo.ogg")
 
 #endregion
 var audio_player : AudioStreamPlayer 

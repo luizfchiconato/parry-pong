@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dsaat0srh55nd"
+path="res://.godot/imported/bounceback 4.ogg-d937058fa706e9e54a1a1815c213cf1a.oggvorbisstr"
+
+[deps]
+
+source_file="res://Art/Audio/Effects/lunn4/bounceback 4.ogg"
+dest_files=["res://.godot/imported/bounceback 4.ogg-d937058fa706e9e54a1a1815c213cf1a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

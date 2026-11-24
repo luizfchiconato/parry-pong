@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bkwpyb3wdu6me"
+path="res://.godot/imported/aditiva A-Pro-R 2.wav-9d763ec2f493903bd9e7a362c99ae61f.sample"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/aditiva/aditiva A-Pro-R 2.wav"
+dest_files=["res://.godot/imported/aditiva A-Pro-R 2.wav-9d763ec2f493903bd9e7a362c99ae61f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

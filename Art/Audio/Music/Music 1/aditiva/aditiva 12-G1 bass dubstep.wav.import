@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://blqgpyakh2qh"
+path="res://.godot/imported/aditiva 12-G1 bass dubstep.wav-21210129c2e955674a7242d213c7ff0e.sample"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/aditiva/aditiva 12-G1 bass dubstep.wav"
+dest_files=["res://.godot/imported/aditiva 12-G1 bass dubstep.wav-21210129c2e955674a7242d213c7ff0e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

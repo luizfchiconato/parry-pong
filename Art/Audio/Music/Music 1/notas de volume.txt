@@ -1,0 +1,3 @@
+a faixa tá exportada em -14LUFS, achei um bom sweet spot pra fazer ela bater bem e manter dinâmica, 
+o padrão internacional pra volume de jogos é por volta de -24 lufs entre trilha sonora E sound fx ao mesmo tempo num espaço de tipo 30 min de gameplay 
+mas isso tem que ser ajustado in-engine, me disponho tb pra ajudar com esse aspecto 

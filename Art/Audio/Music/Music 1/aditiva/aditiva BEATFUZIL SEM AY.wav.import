@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://jm0u2oj0m1xy"
+path="res://.godot/imported/aditiva BEATFUZIL SEM AY.wav-f89c15b6a2f5ec28245420f8fe69c3d0.sample"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/aditiva/aditiva BEATFUZIL SEM AY.wav"
+dest_files=["res://.godot/imported/aditiva BEATFUZIL SEM AY.wav-f89c15b6a2f5ec28245420f8fe69c3d0.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

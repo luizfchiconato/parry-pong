@@ -1,0 +1,12 @@
+no caso da aditiva exportei todos os elementos com o mesmo tamanho da track inteira, não sei bem se é isso 
+que você quis dizer por "eles tem que ser iguais no decorrer da faixa inteira" ou se era algo como 
+todos os elementos na track inteira tem que se comportar da mesma forma 
+
+se for o segundo caso me avisa que eu posso só dividir o projeto e copiar as partes que mudam e deixar tudo igual
+se for assim mesmo ebaa 
+
+se for um meio termo tem elementos "âncora" exportados com esses, a bassline acid acontece durante a música inteira, apesar de trocar de posição na segunda variação, e a perccano acontece constante durante as primeiras 2 variações 
+vou exportar uma versão aberta dos 64 compassos em que acontecem as primeiras 2 versões tb caso seja conveniente
+
+se quiser to disposto a ajudar com a implementação como eu puder tb, não sei se seria útil eu dizer "isso entra aqui ou ali" no caso da iterativa, mas se for me avise! 
+

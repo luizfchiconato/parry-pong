@@ -2,7 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cl44k3d2sfuot" path="res://Scenes/GameController.gd" id="1_excvq"]
 [ext_resource type="PackedScene" uid="uid://bo22hma5o31ig" path="res://Scenes/MainMenu/InitialMenu/MainMenu.tscn" id="2_otqvo"]
+[ext_resource type="AudioStream" uid="uid://cea4l7ffko281" path="res://Art/Audio/Music/Music 1/part1-32compassos-51s.wav" id="3_06oto"]
 [ext_resource type="AudioStream" uid="uid://dvs1lga2hes5y" path="res://Art/Audio/Music/inspetorcombate.mp3" id="3_occvc"]
+[ext_resource type="AudioStream" uid="uid://84gincswgeva" path="res://Art/Audio/Music/Music 1/part2-32compassos-51s.wav" id="4_n0sx1"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_emb0l"]
+stream_count = 2
+stream_0/stream = ExtResource("3_06oto")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("4_n0sx1")
+stream_1/volume = 0.0
 
 [node name="GameController" type="Node2D" unique_id=1987317692 node_paths=PackedStringArray("world_2d", "gui", "music")]
 process_mode = 1
@@ -10,7 +19,7 @@ position = Vector2(0, 1)
 script = ExtResource("1_excvq")
 world_2d = NodePath("World2D")
 gui = NodePath("GUI")
-music = NodePath("Music")
+music = NodePath("Music1")
 first_gui_scene = ExtResource("2_otqvo")
 
 [node name="GUI" type="Control" parent="." unique_id=1192873162]
@@ -21,5 +30,8 @@ offset_bottom = 642.0
 
 [node name="World2D" type="Node2D" parent="." unique_id=1635982169]
 
-[node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=71114223]
+[node name="Music1" type="AudioStreamPlayer2D" parent="." unique_id=71114223]
+stream = SubResource("AudioStreamSynchronized_emb0l")
+
+[node name="Music2" type="AudioStreamPlayer2D" parent="." unique_id=435275064]
 stream = ExtResource("3_occvc")
