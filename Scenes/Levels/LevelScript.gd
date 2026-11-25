@@ -21,6 +21,8 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
+	if check_enemies_for_music():
+		MusicManager.set_active_stream(1)
 	if (Input.is_action_just_pressed("Esc")):
 		if (!Global.game_controller.isPaused()): #and !Global.game_controller.isOnPauseCooldown()):
 			Global.game_controller.pause()
@@ -32,9 +34,6 @@ func _on_enemy_died():
 			# feio, eu sei. lógica criada antes do GameManager e preguiça de resolver
 			if grandson is EnemyMain or grandson is LifeRacket or grandson is PaintSlime:
 				grandson.increment_death_number()
-	
-	if check_enemies_for_music():
-		MusicManager.set_active_stream(1)
 	
 	var allDied = true
 	for child in get_children():
@@ -55,7 +54,6 @@ func check_enemies_for_music():
 				enemies = enemies + 1
 	if (enemies > 3):
 		return true
-		
 	return false
 
 func finish_level():

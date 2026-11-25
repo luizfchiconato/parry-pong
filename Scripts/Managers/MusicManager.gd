@@ -11,6 +11,16 @@ func play_music_1():
 		stream.set_sync_stream_volume(1, linear_to_db(0.0))
 		Global.game_controller.music.play()
 
+func restore_second_layer_volume():
+	var stream = Global.game_controller.music.stream
+	if stream.get_sync_stream_volume(1) > 0:
+		stream.set_sync_stream_volume(1, linear_to_db(1.0))
+	
+func decrease_second_layer_volume():
+	var stream = Global.game_controller.music.stream
+	if stream.get_sync_stream_volume(1) > 0:
+		stream.set_sync_stream_volume(1, linear_to_db(0.2))
+
 func set_active_stream(new_active_stream_id):
 	if (new_active_stream_id != current_active_stream_id):
 		await get_tree().create_timer(1.5).timeout

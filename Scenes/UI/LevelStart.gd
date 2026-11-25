@@ -12,7 +12,9 @@ func set_level(level):
 	$CanvasLayer/LevelName.text = level.name
 	if (level.get("description") != null):
 		$CanvasLayer/LevelDescription.text = level.get("description")
+	MusicManager.decrease_second_layer_volume()
 	$Timer.start()
 
 func load_level():
+	MusicManager.restore_second_layer_volume()
 	Global.game_controller.change_2d_scene(level.scene)
