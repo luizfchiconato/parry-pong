@@ -137,7 +137,7 @@ script = ExtResource("1_it1pb")
 bomb_animator = NodePath("ExplosionRadius/AnimationPlayer")
 
 [node name="ExplosionRadius" type="Area2D" parent="." unique_id=1806083815]
-scale = Vector2(0.496677, 0.496677)
+scale = Vector2(0.6, 0.6)
 
 [node name="CirclePaint" type="MeshInstance2D" parent="ExplosionRadius" unique_id=686639671]
 visible = false

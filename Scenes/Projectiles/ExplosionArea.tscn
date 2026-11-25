@@ -38,7 +38,6 @@ color = Color(0.866667, 0.027451, 0, 1)
 wait_time = 1.5
 
 [node name="ExplodingTimer" type="Timer" parent="." unique_id=284681682]
-wait_time = 0.6
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2143444432]
 scale = Vector2(1.13778, 1.29131)

@@ -73,6 +73,7 @@ func _on_dash_timer_timeout():
 
 
 func endDash():
+	player.z_index = 10
 	dashParticles.emitting = false
 	is_dashing = false
 	$DashTimeout.start()
@@ -83,7 +84,6 @@ func endDash():
 	
 	#animator.play("DashFinish")
 	animator.play("Walk")
-	player.z_index = 10
 	
 	if(animator.current_animation == "DashFinish"):
 		await animator.animation_finished

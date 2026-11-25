@@ -486,6 +486,7 @@ script = ExtResource("14_xbejx")
 transition_in = ExtResource("12_tbgmv")
 transition_out = ExtResource("13_ys4u7")
 duration = 2.0
+skippable = true
 
 [node name="SlideCachorroGigante" parent="SplashScreen" unique_id=1934929129 instance=ExtResource("10_s3j0k")]
 layout_mode = 1

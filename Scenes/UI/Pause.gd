@@ -7,14 +7,18 @@ func _ready():
  
 
 func _process(delta):
-	if(Input.is_action_just_pressed("Enter")):
-		unpause()
+	if(Input.is_action_just_pressed("Esc")):
+		AudioManager.play_sound(AudioManager.CLICK_UI, 4, -25)
+		# proteção contra condição de corrida do pause()
+		unpause.call_deferred()
 		
 	if(Input.is_action_just_pressed("Q")):
+		AudioManager.play_sound(AudioManager.CLICK_UI, 4, -25)
 		unpause()
 		_load_main_menu()
 		
 	if(Input.is_action_just_pressed("Restart")):
+		AudioManager.play_sound(AudioManager.CLICK_UI, 4, -25)
 		_restart()
 
 func unpause():

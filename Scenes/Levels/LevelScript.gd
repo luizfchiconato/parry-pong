@@ -6,7 +6,11 @@ var death_number = 0
 
 # Called whensss the node enters the scene tree for the first time.
 func _ready():
-	MusicManager.set_active_stream(0)
+	if check_enemies_for_music():
+		MusicManager.set_active_stream(1)
+	else:
+		MusicManager.set_active_stream(0)
+
 	if ($Scene/TileMapBig != null):
 		$Scene/TileMapBig.visible = false
 		$Scene/TileMapSmall.tile_set.set_physics_layer_collision_layer(1, 1)
@@ -18,7 +22,7 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
 	if (Input.is_action_just_pressed("Esc")):
-		if (!Global.game_controller.isPaused()):
+		if (!Global.game_controller.isPaused()): #and !Global.game_controller.isOnPauseCooldown()):
 			Global.game_controller.pause()
 
 
@@ -28,13 +32,8 @@ func _on_enemy_died():
 			# feio, eu sei. lógica criada antes do GameManager e preguiça de resolver
 			if grandson is EnemyMain or grandson is LifeRacket or grandson is PaintSlime:
 				grandson.increment_death_number()
-
-	var enemies = 0
-	for child in get_children():
-		for grandson in child.get_children():
-			if grandson is EnemyMain and grandson.isAvailable():
-				enemies = enemies + 1
-	if (enemies > 3):
+	
+	if check_enemies_for_music():
 		MusicManager.set_active_stream(1)
 	
 	var allDied = true
@@ -47,6 +46,17 @@ func _on_enemy_died():
 	if (allDied == true):
 		finish_level()
 		# Global.game_controller.change_2d_scene(next_scene)
+
+func check_enemies_for_music():
+	var enemies = 0
+	for child in get_children():
+		for grandson in child.get_children():
+			if grandson is EnemyMain and grandson.isAvailable():
+				enemies = enemies + 1
+	if (enemies > 3):
+		return true
+		
+	return false
 
 func finish_level():
 	LevelManager.load_next_level()

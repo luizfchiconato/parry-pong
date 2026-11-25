@@ -33,7 +33,7 @@ var fake_gravity = 5
 
 @export var speed = 200
 var arcHeight = RandomNumberGenerator.new().randf_range(1000, 1000)
-var duration = 1.2
+var duration = 1.8
 
 var t = 0.0
 

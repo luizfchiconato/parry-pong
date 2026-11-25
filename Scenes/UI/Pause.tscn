@@ -70,21 +70,25 @@ layout_mode = 2
 
 [node name="Voltar ao jogo" type="Button" parent="CanvasLayer/ColorRect/VBoxContainer2/VBoxContainer" unique_id=557130201]
 process_mode = 3
+z_index = 1
 layout_mode = 2
-text = "[ENTER] Voltar ao jogo"
+text = "[ESC] Voltar ao jogo"
 
 [node name="Resetar" type="Button" parent="CanvasLayer/ColorRect/VBoxContainer2/VBoxContainer" unique_id=1952133418]
 process_mode = 3
+z_index = 1
 layout_mode = 2
 text = "[R] Restart"
 
 [node name="Opções" type="Button" parent="CanvasLayer/ColorRect/VBoxContainer2/VBoxContainer" unique_id=1597844543]
 process_mode = 3
+z_index = 1
 layout_mode = 2
-text = "Opções"
+text = "[O] Opções"
 
 [node name="Menu principal" type="Button" parent="CanvasLayer/ColorRect/VBoxContainer2/VBoxContainer" unique_id=837040576]
 process_mode = 3
+z_index = 1
 layout_mode = 2
 text = "[Q] Menu principal"
 
