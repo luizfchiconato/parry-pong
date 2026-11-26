@@ -17,6 +17,8 @@ var acceleration = Vector2.ZERO
 
 var steer_force = 120.0
 
+var exploded = false
+
 #var explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(10, 14)
 var explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(6, 10)
 
@@ -105,9 +107,9 @@ func createExplosion(coords, invert):
 	explosionAreaGroup.createExplosion(coords, invert)
 
 func _on_body_shape_entered(body_rid, body, body_shape_index, local_shape_index):
-	if !(body is TileMap):
+	if exploded or !(body is TileMap):
 		return
-		
+	exploded = true
 	var local_pos = body.to_local(global_position)
 	var tile_coords = body.local_to_map(local_pos)
 	var tile_world_pos = body.map_to_local(tile_coords)

@@ -71,6 +71,8 @@ grow_vertical = 2
 script = ExtResource("1_un4q4")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1969672049]
+process_mode = 3
+layer = 10
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=995829981]
 offset_left = 81.0

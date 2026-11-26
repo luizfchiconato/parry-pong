@@ -4,6 +4,9 @@ var stream: AudioStreamSynchronized
 
 var current_active_stream_id = 0
 
+func _process(delta):
+	Global.game_controller.music.volume_db = linear_to_db((SettingsManager.music_volume / 100) * (SettingsManager.master_volume / 100))
+
 func play_music_1():
 	if (!Global.game_controller.music.playing):
 		var stream = Global.game_controller.music.stream

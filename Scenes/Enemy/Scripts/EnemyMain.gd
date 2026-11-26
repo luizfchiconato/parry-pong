@@ -56,10 +56,6 @@ var death_velocity : Vector2
 @onready var EnemyAttack = $AnimatedSprite2D/EnemyAttack
 #var EnemyAttack = load("res://Scenes/MainMenu/LevelSelector/LevelSelect.tscn")
 
-#func _physics_process(_delta):
-	#if (dying):
-		#self.global_position += velocity * speed * _delta
-
 
 #After finishing an attack, we return here to determine our next action based on the players proximity
 func finished_attacking():
@@ -138,20 +134,26 @@ func increment_death_number():
 func activateEnemy():
 	# TODO: GAMBI
 	can_attack = false
-	await get_tree().create_timer(1).timeout
-	can_attack = true
+	
 	if boss_arm:
 		$AnimatedSprite2D.play("Arm")
 	elif enemy_type == TYPE_BOWLING:
+		await get_tree().create_timer(1).timeout
 		$AnimatedSprite2D.play("IdleBowling")
 	else:
+		await get_tree().create_timer(1).timeout
 		$AnimatedSprite2D.play("Idle")
+	can_attack = true
 	#animator.play("Idle")
 	self.z_index = 5
 	$AnimatedSprite2D.modulate.a = 1
 	$AnimatedSprite2D.scale.x = 1
 	$AnimatedSprite2D.scale.y = 1
-	$HealthBar.visible = true
+
+	if !boss_arm:
+		$HealthBar.visible = true
+	else:
+		EnemyAttack.position = $AnimatedSprite2D/ArmAttack.position
 	
 	if($BodyCollider.disabled == true):
 		$BodyCollider.set_deferred("disabled", false)

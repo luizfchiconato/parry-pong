@@ -328,8 +328,8 @@ cull_mode = 2
 polygon = PackedVector2Array(3, -8, 6.5, -4, 7.5, 3.5, 4.5, 10, -1.5, 10.5, -6, 4, -4.5, -6, -1, -8.5)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4mbmt"]
-radius = 27.0
-height = 60.0
+radius = 28.0
+height = 86.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_imcar"]
 radius = 130.0
@@ -409,8 +409,11 @@ amount = 1000
 [node name="EnemyAttack" parent="AnimatedSprite2D" unique_id=93376545 instance=ExtResource("22_mwx3m")]
 position = Vector2(-18, 8)
 
+[node name="ArmAttack" type="Node2D" parent="AnimatedSprite2D" unique_id=116573439]
+position = Vector2(2, 31)
+
 [node name="BodyCollider" type="CollisionShape2D" parent="." unique_id=1414542567]
-position = Vector2(-2, 3)
+position = Vector2(-3, 10)
 shape = SubResource("CapsuleShape2D_4mbmt")
 
 [node name="DetectionArea" type="Area2D" parent="." unique_id=113583572]

@@ -63,11 +63,11 @@ const WALL_BOUNCE = [
 const PLAYER_ATTACK_HIT_GIANT_BALL = preload("res://Art/Audio/Effects/lunn4/hitbolonacaldo.ogg")
 
 #endregion
-var audio_player : AudioStreamPlayer 
-var audio_player2 : AudioStreamPlayer 
-var audio_player3 : AudioStreamPlayer 
-var audio_player4 : AudioStreamPlayer 
-var audio_player5 : AudioStreamPlayer 
+var audio_player : AudioStreamPlayer
+var audio_player2 : AudioStreamPlayer
+var audio_player3 : AudioStreamPlayer
+var audio_player4 : AudioStreamPlayer
+var audio_player5 : AudioStreamPlayer
 
 var audioStreams = []
 var NUM_AUDIO_STREAMS = 5
@@ -78,18 +78,18 @@ var NUM_AUDIO_STREAMS = 5
 #Example when calling this function:
 #AudioManager.play_sound(AudioManager.PLAYER_ATTACK_SWING, 0.25, 1)
 func play_sound(audiostream, offset : float, volume : float = -10, pitch: float = randf_range(0.9, 1.1)) -> AudioStreamPlayer:
-	volume = 0
-	
+	volume = linear_to_db((SettingsManager.effects_volume / 100) * (SettingsManager.master_volume / 100))
+
 	var stream
 	if (audiostream is AudioStreamOggVorbis):
 		stream = audiostream
 	if (audiostream is Array):
 		var rng = RandomNumberGenerator.new()
 		stream = audiostream[rng.randf_range(0, audiostream.size())]
-	
+
 	if(audioStreams.size() == 0):
 		initiate_audio_stream()
-	
+
 	#Play the second audioplayer if the first is already busy
 	var player : AudioStreamPlayer = null
 	for audioStream in audioStreams:

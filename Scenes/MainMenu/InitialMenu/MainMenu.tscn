@@ -401,12 +401,15 @@ first_scene = ExtResource("2_u7umv")
 selector_scene = ExtResource("3_drlva")
 
 [node name="MusicSplashScreen" type="AudioStreamPlayer" parent="MainMenu" unique_id=453548685]
+unique_name_in_owner = true
 stream = ExtResource("4_hhyvc")
 
 [node name="MusicTitleScreen2" type="AudioStreamPlayer" parent="MainMenu" unique_id=321829225]
+unique_name_in_owner = true
 stream = ExtResource("5_hhyvc")
 
 [node name="MusicTitleScreen" type="AudioStreamPlayer" parent="MainMenu" unique_id=1168960725]
+unique_name_in_owner = true
 stream = ExtResource("6_hhyvc")
 
 [node name="CenterContainer" type="BoxContainer" parent="MainMenu" unique_id=1200504698]

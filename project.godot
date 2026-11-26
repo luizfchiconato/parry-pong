@@ -34,6 +34,7 @@ Global="*res://Global.gd"
 LevelManager="*res://Scenes/LevelManager.gd"
 GlobalSound="*uid://cyvg0nw75o14b"
 MusicManager="*uid://cdfa4mxv3omwd"
+SettingsManager="*uid://dvtkv4cqb4p47"
 
 [display]
 

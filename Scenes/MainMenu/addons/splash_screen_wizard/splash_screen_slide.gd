@@ -29,16 +29,19 @@ signal finished
 ## If true, the slide can be skipped by pressing the keys defined by the [member SplashScreen.skip_input_action]
 @export var skippable: bool = false
 
+var _skipped := false
 
 func _init() -> void:
 	hide()
-
 
 func _start() -> void:
 	if transition_in:
 		await transition_in._start(self)
 	else:
 		show()
+		
+	if _skipped:
+		return
 	
 	_slide()
 
@@ -46,6 +49,8 @@ func _start() -> void:
 		await get_tree().create_timer(duration).timeout
 	else:
 		await slide_finished
+	if _skipped:
+		return
 	
 	if transition_out:
 		transition_out._start(self)
@@ -57,6 +62,7 @@ func _start() -> void:
 
 func _skip() -> void:
 	if skippable:
+		_skipped = true
 		hide()
 		process_mode = PROCESS_MODE_DISABLED
 		emit_signal("finished")

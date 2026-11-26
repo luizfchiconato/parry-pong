@@ -20,6 +20,8 @@ const INITIAL_SHOCKWAVE_TIMER = 1.5
 const GIANT_BULLET_TIMER = 10
 const FINAL_GIANT_BULLET_TIMER = 2
 
+var giant_balls_active = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	$AnimatedSprite2D.play("default")
@@ -83,6 +85,9 @@ func createBall() -> GiantBullet:
 	return bullet
 
 func allow_giant_balls():
+	if giant_balls_active:
+		return
+	giant_balls_active = true
 	_on_giant_bullet_timer_timeout()
 	#$GiantBulletTimer.autostart = true
 	$GiantBulletTimer.start()

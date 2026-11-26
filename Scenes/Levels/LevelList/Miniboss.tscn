@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cxf52oyos1wcc"]
 
-[ext_resource type="Script" uid="uid://bfvmf3v7sqc5s" path="res://Scenes/Levels/LevelScript.gd" id="1_4gu4l"]
+[ext_resource type="Script" uid="uid://1b55oauruxef" path="res://Scenes/Levels/LevelList/Miniboss.gd" id="1_h331q"]
 [ext_resource type="PackedScene" uid="uid://cwf71ikjswioq" path="res://Scenes/Levels/LevelList/TresBolasPilar.tscn" id="2_2rcce"]
 [ext_resource type="PackedScene" uid="uid://bvg5dny32iw0x" path="res://Scenes/Player/Player.tscn" id="3_ov75d"]
 [ext_resource type="PackedScene" uid="uid://bvt7e871e6jeg" path="res://Scenes/Enemy/Enemy.tscn" id="4_bi3qn"]
@@ -15,7 +15,7 @@
 [node name="Scene_Root5" type="Node2D" unique_id=487730631]
 texture_filter = 1
 scale = Vector2(2, 2)
-script = ExtResource("1_4gu4l")
+script = ExtResource("1_h331q")
 next_scene = ExtResource("2_2rcce")
 
 [node name="Player" parent="." unique_id=1481920132 instance=ExtResource("3_ov75d")]
@@ -32,27 +32,17 @@ bullet_interval = 1.6
 max_health = 40
 entropy = 1
 
-[node name="Enemy8" parent="Enemies" unique_id=1285070155 instance=ExtResource("4_bi3qn")]
-position = Vector2(-320, 160)
-bullet_interval = 1.6
-wait_to_attack = 0.4
-max_health = 40
-entropy = 1
+[node name="Up" type="Node2D" parent="Enemies" unique_id=447580288]
+position = Vector2(-40, -88)
 
-[node name="Enemy9" parent="Enemies" unique_id=1593623562 instance=ExtResource("4_bi3qn")]
-position = Vector2(-40, 472)
-bullet_interval = 1.6
-wait_to_attack = 0.8
-max_health = 40
-entropy = 1
+[node name="Left" type="Node2D" parent="Enemies" unique_id=197378255]
+position = Vector2(-320, 168)
 
-[node name="Enemy10" parent="Enemies" unique_id=34597032 instance=ExtResource("4_bi3qn")]
-position = Vector2(264, 160)
-bullet_interval = 1.6
-wait_to_attack = 1.2
-max_health = 40
-enemy_type = 1
-entropy = 1
+[node name="Right" type="Node2D" parent="Enemies" unique_id=1116185001]
+position = Vector2(264, 168)
+
+[node name="Down" type="Node2D" parent="Enemies" unique_id=104670895]
+position = Vector2(-40, 477)
 
 [node name="SceneSettings" parent="." unique_id=1539159785 instance=ExtResource("5_ljbkq")]
 
@@ -109,6 +99,3 @@ volume_db = -12.0
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=406460648]
 
 [connection signal="died" from="Enemies/Enemy7" to="." method="_on_enemy_died"]
-[connection signal="died" from="Enemies/Enemy8" to="." method="_on_enemy_died"]
-[connection signal="died" from="Enemies/Enemy9" to="." method="_on_enemy_died"]
-[connection signal="died" from="Enemies/Enemy10" to="." method="_on_enemy_died"]

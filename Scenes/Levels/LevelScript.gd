@@ -6,6 +6,7 @@ var death_number = 0
 
 # Called whensss the node enters the scene tree for the first time.
 func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	if check_enemies_for_music():
 		MusicManager.set_active_stream(1)
 	else:
@@ -13,8 +14,8 @@ func _ready():
 
 	if ($Scene/TileMapBig != null):
 		$Scene/TileMapBig.visible = false
-		$Scene/TileMapSmall.tile_set.set_physics_layer_collision_layer(1, 1)
-		$Scene/TileMapSmall.tile_set.set_physics_layer_collision_mask(1, 1)
+		$Scene/TileMapSmall.tile_set.set_physics_layer_collision_layer(0, 1)
+		$Scene/TileMapSmall.tile_set.set_physics_layer_collision_mask(0, 1)
 	
 	Input.set_default_cursor_shape(Input.CURSOR_CROSS)
 
@@ -24,7 +25,7 @@ func _process(delta):
 	if check_enemies_for_music():
 		MusicManager.set_active_stream(1)
 	if (Input.is_action_just_pressed("Esc")):
-		if (!Global.game_controller.isPaused()): #and !Global.game_controller.isOnPauseCooldown()):
+		if (!Global.game_controller.isPaused()):
 			Global.game_controller.pause()
 
 

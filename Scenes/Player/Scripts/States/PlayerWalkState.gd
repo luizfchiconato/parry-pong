@@ -16,6 +16,7 @@ var player : CharacterBody2D
 @export var animator : AnimationPlayer
 var modulate
 
+var original_z_index
 
 func Enter():
 	player = get_tree().get_nodes_in_group("Player")[0] 
@@ -57,6 +58,7 @@ func start_dash(input_dir):
 	dashParticles.emitting = true
 	$DashTimer.start()
 	animator.play("DashEnter")
+	original_z_index = player.z_index
 	player.z_index = 0
 	#sprite.set_self_modulate(Color.DARK_BLUE)
 
@@ -73,7 +75,7 @@ func _on_dash_timer_timeout():
 
 
 func endDash():
-	player.z_index = 10
+	player.z_index = original_z_index
 	dashParticles.emitting = false
 	is_dashing = false
 	$DashTimeout.start()
