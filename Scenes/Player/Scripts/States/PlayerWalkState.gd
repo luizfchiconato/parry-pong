@@ -5,8 +5,8 @@ class_name PlayerWalking
 @export var sprite : AnimatedSprite2D
 #@onready var sprite = $Player/AnimatedSprite2D as AnimatedSprite2D
 
-@export var movespeed := int(350)
-@export var dash_max := int(400)
+@export var movespeed := int(180)
+@export var dash_max := int(280)
 var dashspeed := int(100)
 var can_dash := bool(true)
 var dash_direction := Vector2(0,0)
@@ -41,7 +41,9 @@ func Move(input_dir):
 		#dashspeed = 0
 		#endDash()
 	#player.velocity = input_dir + dash_direction * dashspeed 
-	player.velocity = input_dir * movespeed + dash_direction * dashspeed 
+	player.velocity = input_dir * movespeed + dash_direction * dashspeed
+	if $"../../".remove_vertical_movement:
+		player.velocity.y = 0.0
 	player.move_and_slide()
 	dashParticles.global_position = player.global_position
 	dashParticles.global_position.y = dashParticles.global_position.y + 20

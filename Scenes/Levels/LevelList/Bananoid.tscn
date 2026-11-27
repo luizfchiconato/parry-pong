@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://dsdhvmdxcx624"]
+
+[ext_resource type="Script" uid="uid://cat0p5ehiy0ok" path="res://Scenes/Levels/LevelList/Bananoid.gd" id="1_5jryq"]
+[ext_resource type="PackedScene" uid="uid://cwf71ikjswioq" path="res://Scenes/Levels/LevelList/TresBolasPilar.tscn" id="2_5jryq"]
+[ext_resource type="PackedScene" uid="uid://bvg5dny32iw0x" path="res://Scenes/Player/Player.tscn" id="3_woc13"]
+[ext_resource type="PackedScene" uid="uid://db7fo0h12g8cd" path="res://Scenes/Projectiles/HockeyDisc.tscn" id="4_1s0ba"]
+[ext_resource type="PackedScene" uid="uid://cx8kkqawojm0m" path="res://Scenes/SceneSettings.tscn" id="5_2shsn"]
+[ext_resource type="PackedScene" uid="uid://ckp2r52hlcfxn" path="res://Scenes/Npc_OfficeWorker/npc_officeworker_scene.tscn" id="6_u5sq8"]
+[ext_resource type="Texture2D" uid="uid://cp17mgp66esk1" path="res://Art/Sprites/Bananoid-Sheet.png" id="6_vgghr"]
+[ext_resource type="TileSet" uid="uid://b3n0bklwwny1b" path="res://Scenes/Levels/TileMap.tres" id="7_xwqqx"]
+[ext_resource type="Script" uid="uid://cbweubqqjc477" path="res://Scenes/Levels/TileMapScript.gd" id="8_32ji8"]
+[ext_resource type="Texture2D" uid="uid://dyb5iqfj3tmwj" path="res://Art/Sprites/Light.png" id="9_hry74"]
+[ext_resource type="PackedScene" uid="uid://b6xb8nhlqtuhf" path="res://Scenes/ScoreTracker.tscn" id="10_8tmja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_emb0l"]
+size = Vector2(744, 181)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5jryq"]
+texture = ExtResource("6_vgghr")
+texture_region_size = Vector2i(15, 14)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_emb0l"]
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_5jryq")
+
+[node name="Scene_Root5" type="Node2D" unique_id=487730631]
+texture_filter = 1
+scale = Vector2(2, 2)
+script = ExtResource("1_5jryq")
+next_scene = ExtResource("2_5jryq")
+
+[node name="Player" parent="." unique_id=1481920132 instance=ExtResource("3_woc13")]
+z_index = 100
+position = Vector2(-24, 192)
+zoom = 1.1
+remove_vertical_movement = true
+disable_camera = true
+movespeed = 280
+dash_max = 380
+
+[node name="Enemies" type="Node" parent="." unique_id=1163112662]
+
+[node name="Up" type="Node2D" parent="Enemies" unique_id=447580288]
+position = Vector2(-40, -88)
+
+[node name="Left" type="Node2D" parent="Enemies" unique_id=197378255]
+position = Vector2(-320, 168)
+
+[node name="Right" type="Node2D" parent="Enemies" unique_id=1116185001]
+position = Vector2(264, 168)
+
+[node name="Down" type="Node2D" parent="Enemies" unique_id=104670895]
+position = Vector2(-40, 477)
+
+[node name="HockeyDisc" parent="Enemies" unique_id=244990528 instance=ExtResource("4_1s0ba")]
+position = Vector2(-24, 160)
+scale = Vector2(1, 1)
+
+[node name="HitZone" type="Area2D" parent="Enemies" unique_id=740495533]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Enemies/HitZone" unique_id=964620466]
+position = Vector2(-4, 330.5)
+shape = SubResource("RectangleShape2D_emb0l")
+
+[node name="SceneSettings" parent="." unique_id=1539159785 instance=ExtResource("5_2shsn")]
+
+[node name="Scene" type="Node" parent="." unique_id=1082413043]
+
+[node name="NPC" parent="Scene" unique_id=2000858729 instance=ExtResource("6_u5sq8")]
+visible = false
+position = Vector2(-242, -43)
+
+[node name="TileMap" type="TileMap" parent="Scene" unique_id=167368564]
+z_index = -2
+texture_filter = 1
+tile_set = ExtResource("7_xwqqx")
+format = 2
+layer_0/tile_data = PackedInt32Array(262143, 65536, 1, 131065, 65536, 1, 196601, 65536, 1, 65529, 65536, 1, 65530, 65536, 1, 65531, 65536, 1, 65532, 65536, 1, 65533, 65536, 1, 0, 65536, 1, 131066, 65536, 1, 131067, 65536, 1, 131068, 65536, 1, 131069, 65536, 1, 196602, 65536, 1, 196603, 65536, 1, 196604, 65536, 1, 196605, 65536, 1, 196606, 65536, 1, 196607, 65536, 1, 262137, 65536, 1, 262138, 65536, 1, 262140, 65536, 1, 262141, 65536, 1, 262142, 65536, 1, 131072, 65536, 1, 196608, 65536, 1, 65536, 65536, 1, 196609, 65536, 1, 131073, 65536, 1, 65537, 65536, 1, 2, 65536, 1, 65538, 65536, 1, 131074, 65536, 1, 196610, 65536, 1, 1, 65536, 1, 65534, 65536, 1, 131070, 65536, 1, 65535, 65536, 1, 131071, 65536, 1, 458753, 65536, 2, 458754, 65536, 2, 262145, 65536, 1, 327681, 65536, 1, 327682, 65536, 1, 327680, 65536, 1, 393217, 65536, 1, 393216, 65536, 1, 393218, 65536, 1, 458752, 65536, 2, 196611, 65536, 1, 196612, 65536, 1, 131075, 65536, 1, 65539, 65536, 1, 3, 65536, 1, 4, 65536, 1, 5, 65536, 1, 65541, 65536, 1, 6, 65536, 1, 65542, 65536, 1, 131078, 65536, 1, 196614, 65536, 1, 196613, 65536, 1, 65540, 65536, 1, 131076, 65536, 1, 131077, 65536, 1, 262139, 65536, 1, 327675, 65536, 1, 393211, 65536, 1, 393208, 65536, 1, 393209, 65536, 1, 393210, 65536, 1, 393206, 65536, 1, 458742, 65536, 1, 524278, 65536, 2, 393207, 65536, 1, 458743, 65536, 1, 524279, 65536, 2, 458744, 65536, 1, 524280, 65536, 2, 458745, 65536, 1, 524281, 65536, 2, 458746, 65536, 1, 524282, 65536, 2, 458747, 65536, 1, 524283, 65536, 2, 458748, 65536, 1, 524284, 65536, 2, 458751, 65536, 1, 458750, 65536, 1, 458749, 65536, 1, 524287, 65536, 2, 524286, 65536, 2, 524285, 65536, 2, 393214, 65536, 1, 393215, 65536, 1, 393212, 65536, 1, 393213, 65536, 1, 262149, 65536, 1, 327685, 65536, 1, 458757, 65536, 2, 458758, 65536, 2, 327686, 65536, 1, 393222, 65536, 1, 393219, 65536, 1, 393220, 65536, 1, 393221, 65536, 1, 458755, 65536, 2, 458756, 65536, 2, 327683, 65536, 1, 327684, 65536, 1, -262151, 65536, 1, -196615, 65536, 1, -131079, 65536, 1, -65543, 65536, 1, -262150, 65536, 1, -196614, 65536, 1, -131078, 65536, 1, -65542, 65536, 1, -262149, 65536, 1, -196613, 65536, 1, -131077, 65536, 1, -65541, 65536, 1, -5, 65536, 1, -262148, 65536, 1, -196612, 65536, 1, -131076, 65536, 1, -65540, 65536, 1, -262147, 65536, 1, -196611, 65536, 1, -131075, 65536, 1, -65539, 65536, 1, 327676, 65536, 1, 327677, 65536, 1, 327678, 65536, 1, 327679, 65536, 1, 262144, 65536, 1, 262146, 65536, 1, 262147, 65536, 1, 262148, 65536, 1, 262150, 65536, 1, 327673, 65536, 1, 327674, 65536, 1, 327672, 65536, 1, 262136, 65536, 1, 262135, 65536, 1, 327671, 65536, 1, 327670, 65536, 1, 196599, 65536, 1, 196600, 65536, 1, 131064, 65536, 1, 131063, 65536, 1, -9, 65536, 1, 65527, 65536, 1, 65528, 65536, 1, -8, 65536, 1, -7, 65536, 1, -6, 65536, 1, -65544, 65536, 1, -196616, 65536, 1, -196617, 65536, 1, -65545, 65536, 1, -131080, 65536, 1, -131081, 65536, 1, -196610, 65536, 1, -196609, 65536, 1, -262144, 65536, 1, -262143, 65536, 1, -262142, 65536, 1, -262141, 65536, 1, -262140, 65536, 1, -262139, 65536, 1, -262138, 65536, 1, -196602, 65536, 1, -131066, 65536, 1, -65530, 65536, 1, -65531, 65536, 1, -131067, 65536, 1, -196603, 65536, 1, -196604, 65536, 1, -196605, 65536, 1, -196606, 65536, 1, -196607, 65536, 1, -196608, 65536, 1, -131073, 65536, 1, -131074, 65536, 1, -65536, 65536, 1, -65535, 65536, 1, -1, 65536, 1, -2, 65536, 1, -3, 65536, 1, -4, 65536, 1, -65537, 65536, 1, -131072, 65536, 1, -65534, 65536, 1, -65533, 65536, 1, -65532, 65536, 1, -131068, 65536, 1, -131069, 65536, 1, -131070, 65536, 1, -131071, 65536, 1, -65538, 65536, 1, -262146, 65536, 1, -262145, 65536, 1, -327680, 65536, 1, -327679, 65536, 1, -327678, 65536, 1, -327677, 65536, 1, -327676, 65536, 1, -327675, 65536, 1, -327674, 65536, 1, -262153, 65536, 1, -262152, 65536, 1, -327673, 65536, 1, -327691, 196608, 0, -327690, 196608, 0, -327689, 196608, 0, -327688, 196608, 0, -327687, 196608, 0, -327686, 196608, 0, -327685, 196608, 0, -327684, 196608, 0, -327683, 196608, 0, -327682, 196608, 0, -327681, 196608, 0, -393216, 196608, 0, -393215, 196608, 0, -393214, 196608, 0, -393213, 196608, 0, -393212, 196608, 0, -393211, 196608, 0, -393210, 196608, 0, -393209, 196608, 0, -393208, 196608, 0, -393207, 196608, 0, -327672, 65536, 1, -327671, 196608, 1, -262135, 196608, 1, -196599, 196608, 1, -262136, 65536, 1, -196600, 65536, 1, -196601, 65536, 1, -131065, 65536, 1, -262137, 65536, 1, -65529, 65536, 1, 262151, 65536, 1, 196615, 65536, 1, 131079, 65536, 1, 458760, 65536, 2, 458759, 65536, 2, 393224, 65536, 1, 393223, 65536, 1, 327687, 65536, 1, 196616, 65536, 1, 262152, 65536, 1, 327688, 65536, 1, 458761, 196608, 2, 393225, 196608, 1, 327689, 196608, 1, 262153, 196608, 1, 196617, 196608, 1, 131080, 65536, 1, 65544, 65536, 1, 8, 65536, 1, -65528, 65536, 1, 9, 196608, 1, -65527, 196608, 1, -131063, 196608, 1, -131064, 65536, 1, 65545, 196608, 1, 131081, 196608, 1, 7, 65536, 1, 65543, 65536, 1, 524277, 0, 2, 458741, 0, 1, 393205, 0, 1, 327669, 0, 1, 262133, 0, 1, 196597, 0, 1, 131061, 0, 1, 65525, 0, 1, -11, 0, 1, -65547, 0, 1, -131083, 0, 1, -196619, 0, 1, -196618, 65536, 1, -131082, 65536, 1, -65546, 65536, 1, -10, 65536, 1, 65526, 65536, 1, 131062, 65536, 1, 196598, 65536, 1, 262134, 65536, 1, -262154, 65536, 1, -262155, 0, 1)
+script = ExtResource("8_32ji8")
+
+[node name="TileMapBananoid" type="TileMap" parent="Scene" unique_id=1364934668]
+unique_name_in_owner = true
+scale = Vector2(1.5, 1.5)
+tile_set = SubResource("TileSet_emb0l")
+rendering_quadrant_size = 1
+format = 2
+layer_0/tile_data = PackedInt32Array(-196619, 1, 0, -131083, 1, 0, -65547, 1, 0, -11, 1, 0, 65525, 1, 0, 131061, 1, 0, -196618, 1, 0, -131082, 1, 0, -65546, 1, 0, -10, 1, 0, 65526, 1, 0, 131062, 1, 0, -196617, 1, 0, -131081, 1, 0, -65545, 1, 0, -9, 1, 0, 65527, 1, 0, 131063, 1, 0, -196616, 1, 0, -131080, 1, 0, -65544, 1, 0, -8, 1, 0, 65528, 1, 0, 131064, 1, 0, -196615, 1, 0, -131079, 1, 0, -65543, 1, 0, -7, 1, 0, 65529, 1, 0, 131065, 1, 0, -196611, 1, 0, -131075, 1, 0, -65539, 1, 0, -3, 1, 0, 65533, 1, 0, 131069, 1, 0, -196610, 1, 0, -131074, 1, 0, -65538, 1, 0, -2, 1, 0, 65534, 1, 0, 131070, 1, 0, -196609, 1, 0, -131073, 1, 0, -65537, 1, 0, -1, 1, 0, 65535, 1, 0, 131071, 1, 0, -262144, 1, 0, -196608, 1, 0, -131072, 1, 0, -65536, 1, 0, 0, 1, 0, 65536, 1, 0, -262143, 1, 0, -196607, 1, 0, -131071, 1, 0, -65535, 1, 0, 1, 1, 0, 65537, 1, 0, -262139, 1, 0, -196603, 1, 0, -131067, 1, 0, -65531, 1, 0, 5, 1, 0, 65541, 1, 0, -262138, 1, 0, -196602, 1, 0, -131066, 1, 0, -65530, 1, 0, 6, 1, 0, 65542, 1, 0, -262137, 1, 0, -196601, 1, 0, -131065, 1, 0, -65529, 1, 0, 7, 1, 0, 65543, 1, 0, -262136, 1, 0, -196600, 1, 0, -131064, 1, 0, -65528, 1, 0, 8, 1, 0, 65544, 1, 0, -262135, 1, 0, -196599, 1, 0, -131063, 1, 0, -65527, 1, 0, 9, 1, 0, 65545, 1, 0, -262155, 1, 0, -262154, 1, 0, -262153, 1, 0, -262152, 1, 0, -262151, 1, 0, -262147, 1, 0, -262146, 1, 0, -262145, 1, 0, -327680, 1, 0, -327679, 1, 0, -327675, 1, 0, -327674, 1, 0, -327673, 1, 0, -327672, 1, 0, -327671, 1, 0)
+
+[node name="WindowLights2" type="Node" parent="Scene" unique_id=616413376]
+
+[node name="PointLight2D" type="PointLight2D" parent="Scene/WindowLights2" unique_id=169737758]
+visible = false
+position = Vector2(-176, 8)
+energy = 0.8
+shadow_enabled = true
+texture = ExtResource("9_hry74")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Scene/WindowLights2" unique_id=1694101010]
+visible = false
+position = Vector2(-16, 8)
+energy = 0.8
+shadow_enabled = true
+texture = ExtResource("9_hry74")
+
+[node name="PointLight2D3" type="PointLight2D" parent="Scene/WindowLights2" unique_id=479243283]
+visible = false
+position = Vector2(49, 9)
+energy = 0.8
+shadow_enabled = true
+texture = ExtResource("9_hry74")
+
+[node name="PointLight2D4" type="PointLight2D" parent="Scene/WindowLights2" unique_id=1296975521]
+visible = false
+position = Vector2(176, 10)
+energy = 0.8
+shadow_enabled = true
+texture = ExtResource("9_hry74")
+
+[node name="Score_UI" parent="." unique_id=775707013 instance=ExtResource("10_8tmja")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=365912267]
+position = Vector2(-8, 36)
+zoom = Vector2(1.2, 1.2)
+
+[connection signal="body_entered" from="Enemies/HitZone" to="." method="_on_hit_zone_body_entered"]

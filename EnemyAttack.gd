@@ -13,6 +13,7 @@ class_name EnemyAttack extends Node2D
 @export var bullet_interval: float = 2
 @export var wait_to_attack: float = 0
 @export var uid: float = 0
+@export var attack_from_sinal : bool = false
 
 var parent : EnemyMain
 

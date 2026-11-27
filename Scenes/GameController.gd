@@ -90,3 +90,4 @@ func get_game_music():
 func _on_loop_sound(player):
 	music.set_stream_paused(false)
 	music.play()
+	

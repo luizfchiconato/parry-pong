@@ -650,8 +650,6 @@ damage = 25
 [node name="Moving" type="Node" parent="FSM" unique_id=854297022 node_paths=PackedStringArray("sprite", "animator")]
 script = ExtResource("29_bdbrv")
 sprite = NodePath("../../AnimatedSprite2D")
-movespeed = 180
-dash_max = 280
 animator = NodePath("../../AnimationPlayer")
 
 [node name="DashParticles" type="CPUParticles2D" parent="FSM/Moving" unique_id=910500695]

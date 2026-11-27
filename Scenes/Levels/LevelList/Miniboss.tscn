@@ -3,14 +3,15 @@
 [ext_resource type="Script" uid="uid://1b55oauruxef" path="res://Scenes/Levels/LevelList/Miniboss.gd" id="1_h331q"]
 [ext_resource type="PackedScene" uid="uid://cwf71ikjswioq" path="res://Scenes/Levels/LevelList/TresBolasPilar.tscn" id="2_2rcce"]
 [ext_resource type="PackedScene" uid="uid://bvg5dny32iw0x" path="res://Scenes/Player/Player.tscn" id="3_ov75d"]
-[ext_resource type="PackedScene" uid="uid://bvt7e871e6jeg" path="res://Scenes/Enemy/Enemy.tscn" id="4_bi3qn"]
+[ext_resource type="PackedScene" uid="uid://c6mk0epm6l2rs" path="res://Scenes/Enemy/Monitor.tscn" id="4_4gu4l"]
 [ext_resource type="PackedScene" uid="uid://cx8kkqawojm0m" path="res://Scenes/SceneSettings.tscn" id="5_ljbkq"]
 [ext_resource type="PackedScene" uid="uid://ckp2r52hlcfxn" path="res://Scenes/Npc_OfficeWorker/npc_officeworker_scene.tscn" id="6_nx04d"]
 [ext_resource type="TileSet" uid="uid://b3n0bklwwny1b" path="res://Scenes/Levels/TileMap.tres" id="8_hltit"]
 [ext_resource type="Script" uid="uid://cbweubqqjc477" path="res://Scenes/Levels/TileMapScript.gd" id="9_f1ms8"]
 [ext_resource type="Texture2D" uid="uid://dyb5iqfj3tmwj" path="res://Art/Sprites/Light.png" id="10_sqdrl"]
+[ext_resource type="AudioStream" uid="uid://1ofxmgnftjme" path="res://Art/Audio/Music/Music 1/inspetorcombate.wav" id="11_4gu4l"]
 [ext_resource type="PackedScene" uid="uid://b6xb8nhlqtuhf" path="res://Scenes/ScoreTracker.tscn" id="11_by6ro"]
-[ext_resource type="AudioStream" uid="uid://duk65jhplli8h" path="res://Art/Audio/Music/TetrisNivel1.mp3" id="12_a6d8q"]
+[ext_resource type="MidiResource" uid="uid://d1cuos8wifr8g" path="res://Art/Audio/Music/Music 1/tecladin.mid" id="12_2rcce"]
 
 [node name="Scene_Root5" type="Node2D" unique_id=487730631]
 texture_filter = 1
@@ -26,11 +27,9 @@ remove_movement = true
 
 [node name="Enemies" type="Node" parent="." unique_id=1163112662]
 
-[node name="Enemy7" parent="Enemies" unique_id=1495166797 instance=ExtResource("4_bi3qn")]
-position = Vector2(-40, -104)
-bullet_interval = 1.6
-max_health = 40
-entropy = 1
+[node name="Monitor" parent="Enemies" unique_id=930575811 instance=ExtResource("4_4gu4l")]
+unique_name_in_owner = true
+position = Vector2(8, -32)
 
 [node name="Up" type="Node2D" parent="Enemies" unique_id=447580288]
 position = Vector2(-40, -88)
@@ -93,9 +92,9 @@ texture = ExtResource("10_sqdrl")
 [node name="Score_UI" parent="." unique_id=775707013 instance=ExtResource("11_by6ro")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1318697248]
-stream = ExtResource("12_a6d8q")
-volume_db = -12.0
+stream = ExtResource("11_4gu4l")
+autoplay = true
 
-[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=406460648]
-
-[connection signal="died" from="Enemies/Enemy7" to="." method="_on_enemy_died"]
+[node name="MidiPlayer" type="MidiPlayer" parent="." unique_id=1086289992]
+midi = ExtResource("12_2rcce")
+speed_scale = 1.25

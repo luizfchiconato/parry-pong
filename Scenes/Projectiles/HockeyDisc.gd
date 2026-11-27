@@ -24,32 +24,32 @@ const DAMAGE_SMALL_BULLET = 1
 func _ready():
 	var player = get_tree().get_first_node_in_group("Player") as CharacterBody2D
 	$AnimatedSprite2D.play("default")
-	if (!parryable):
-		#$CPUParticles2D.set_color("#000000")
-		explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(3, 8)
+	#if (!parryable):
+		##$CPUParticles2D.set_color("#000000")
+		#explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(3, 8)
 	
-	if (velocity == Vector2.ZERO):
-		var target_pos = player.global_position
-		#self.rotation = target_pos.angle()
-		
-		var x_entropy = 0
-		var y_entropy = 0
-		
-		if (entropy == 0):
-			x_entropy = RandomNumberGenerator.new().randf_range(-15, 15)
-			y_entropy = RandomNumberGenerator.new().randf_range(-15, 15)
-			
-		if (entropy == 2):
-			x_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
-			y_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
-			
-		if (entropy == 3):
-			x_entropy = RandomNumberGenerator.new().randf_range(-75, 75)
-			y_entropy = RandomNumberGenerator.new().randf_range(-75, 75)
-		
-		var end_position = Vector2(target_pos.x + x_entropy, target_pos.y + y_entropy)
-		velocity = self.global_position.direction_to(end_position)
-		velocity = velocity.rotated(angle)
+	#if (velocity == Vector2.ZERO):
+		#var target_pos = player.global_position
+		##self.rotation = target_pos.angle()
+		#
+		#var x_entropy = 0
+		#var y_entropy = 0
+		#
+		#if (entropy == 0):
+			#x_entropy = RandomNumberGenerator.new().randf_range(-15, 15)
+			#y_entropy = RandomNumberGenerator.new().randf_range(-15, 15)
+			#
+		#if (entropy == 2):
+			#x_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
+			#y_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
+			#
+		#if (entropy == 3):
+			#x_entropy = RandomNumberGenerator.new().randf_range(-75, 75)
+			#y_entropy = RandomNumberGenerator.new().randf_range(-75, 75)
+		#
+		#var end_position = Vector2(target_pos.x + x_entropy, target_pos.y + y_entropy)
+		#velocity = self.global_position.direction_to(end_position)
+		#velocity = velocity.rotated(angle)
 
 func _physics_process(delta):
 	# self.global_position += velocity * speed * delta
@@ -63,6 +63,15 @@ func _physics_process(delta):
 			velocity = velocity.bounce(collision.get_normal())
 			velocity = velocity * 0.9
 			
+		
+		elif collider is TileMap and collider.name == "TileMapBananoid":
+			var hit_pos = collision.get_position() - collision.get_normal()
+			var cell = collider.local_to_map(collider.to_local(hit_pos))
+
+			collider.erase_cell(0, cell)
+			velocity = velocity.bounce(collision.get_normal())
+			AudioManager.play_sound(AudioManager.SELECT_UI, 0, 0)
+				
 		elif (collider is EnemyMain):
 			var hit_chance
 			var speed = velocity.length()
@@ -79,7 +88,7 @@ func _physics_process(delta):
 				AudioManager.play_sound(AudioManager.ENEMY_HIT_DEFAULT, 0, 0)
 				collider._take_damage(DAMAGE_LARGE_BULLET, velocity)
 				velocity = velocity.bounce(collision.get_normal())
-				velocity = velocity * 0.9
+				velocity = velocity
 				print("hit")
 				print(speed)
 			else:
@@ -91,15 +100,11 @@ func _physics_process(delta):
 					velocity = velocity * speed * 1.2
 				else:
 					velocity = velocity * speed
-				print("deflect")
-				print(speed)
-				#velocity = velocity.bounce(collision.get_normal())
-				#velocity = velocity * 1.5
 			
 			
 		else:
 			velocity = velocity.bounce(collision.get_normal())
-			velocity = velocity * 0.9
+			velocity = velocity
 		
 		
 	

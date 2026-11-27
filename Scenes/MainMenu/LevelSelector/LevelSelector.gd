@@ -23,5 +23,7 @@ func add_level_button(level : Dictionary, level_index: int):
 	button.custom_minimum_size.y = 40
 	if (level_index <= 10):
 		$CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer1.add_child(button)
+	elif (level_index <= 21):
+		$CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2.add_child(button)
 	else:
-		$CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2.add_child(button)		
+		$CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3.add_child(button)		

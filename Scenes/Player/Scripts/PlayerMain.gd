@@ -16,6 +16,11 @@ class_name PlayerMain
 @export var zoom : float = 1.4
 @export var remove_racket : bool = false
 @export var remove_movement : bool = false
+@export var remove_vertical_movement : bool = false
+@export var disable_camera : bool = false
+
+@export var movespeed := int(180)
+@export var dash_max := int(280)
 
 const DEATH_SCREEN = preload("res://Scenes/UI/LevelFail.tscn")
 
@@ -33,7 +38,12 @@ var paint_tween
 var DAMAGE_PAINT = 2
 
 func _ready():
+	$FSM/Moving.movespeed = movespeed
+	$FSM/Moving.dash_max = dash_max
+	
 	$FSM/Idle.remove_movement = remove_movement
+	if disable_camera:
+		$Camera2D.enabled = false
 	$Camera2D.zoom.x = zoom
 	$Camera2D.zoom.y = zoom
 	$CanvasLayer/Control/HealthBar.setHealthBar()
@@ -169,8 +179,9 @@ func reflectBullet(body):
 func reflectDisk(body):
 	var mouseVelocity = body.global_position.direction_to(getMousePos())
 	body.velocity = (1.7 * mouseVelocity + (-1 * 0.4 * body.velocity))
+	body.velocity = body.velocity.limit_length(1.2)
 	#body.velocity = 2 * mouseVelocity	
-	body.converted = true
+	#body.converted = true
 	#frameFeeze(0.05, 0.5)
 	AudioManager.play_sound(AudioManager.PLAYER_ATTACK_HIT, 4, -25)
 

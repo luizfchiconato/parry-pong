@@ -142,6 +142,18 @@ const BOSS = {
 	"scene": preload("res://Scenes/Levels/LevelList/Boss.tscn"),
 	"description": "Eu não ironicamente vou te matar",
 }
+const BANANOID = {
+	"index": 0,
+	"name": "Bananoid",
+	"scene": preload("res://Scenes/Levels/LevelList/Bananoid.tscn"),
+	"description": "Eu te amo.",
+}
+const BANANOID_MINIGATO = {
+	"index": 0,
+	"name": "Bananoid - Minigato",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidMinigato.tscn"),
+	"description": "Eu te amo.",
+}
 
 const GINASIOS: Array = [
 	#TUTORIAL_HOCKEY,
@@ -167,7 +179,9 @@ const GINASIOS: Array = [
 	SURVIVAL,
 	#RITMO_2,
 	MARATONA,
-	BOSS
+	BOSS,
+	BANANOID,
+	BANANOID_MINIGATO
 ]
 
 var current_level_index : int = 0

@@ -50,7 +50,7 @@ project/assembly_name="Topdown Starter"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/donut_collision_polygon2D/plugin.cfg")
+enabled=PackedStringArray("res://addons/donut_collision_polygon2D/plugin.cfg", "res://addons/godot_midi/plugin.cfg")
 
 [file_customization]
 

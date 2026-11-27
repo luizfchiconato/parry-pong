@@ -24,8 +24,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 64.0
-offset_right = -74.0
+offset_left = -1.0
+offset_right = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
@@ -43,10 +43,13 @@ autowrap_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/VBoxContainer" unique_id=363753214]
 layout_mode = 2
-theme_override_constants/separation = 400
+theme_override_constants/separation = 370
 
 [node name="VBoxContainer1" type="VBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=567272192]
 layout_mode = 2
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=843611461]
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="CenterContainer/VBoxContainer/HBoxContainer" unique_id=30295651]
 layout_mode = 2
