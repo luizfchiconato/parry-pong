@@ -10,6 +10,8 @@ var explodable = true
 var angle = 0
 var medium = false
 var parryable = true
+var has_nota = false
+var nota = 0
 
 #var explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(10, 14)
 var explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(6, 10)

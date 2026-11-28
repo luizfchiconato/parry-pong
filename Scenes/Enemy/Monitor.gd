@@ -1,7 +1,9 @@
 class_name Monitor extends CharacterBody2D
 
-@export var health = 96
+@export var health = 20
 signal damage
+
+var damageable = false
 
 @export var move_speed := float(18)
 
@@ -11,11 +13,6 @@ var is_phase_1 = true
 var original_modulate = self.modulate
 
 var initial_shockwaves = 0
-
-const SHOCKWAVE_TIMER = 5
-const INITIAL_SHOCKWAVE_TIMER = 1.5
-const GIANT_BULLET_TIMER = 10
-const FINAL_GIANT_BULLET_TIMER = 2
 
 var giant_balls_active = false
 
@@ -35,23 +32,44 @@ func _process(delta):
 		self.velocity = chase_direction.normalized() * move_speed
 		self.move_and_slide()
 
-func _take_damage(amount, deathVelocity : Vector2):
-	health -= amount
-	emit_signal("damage", health)
+func attack(nota):
+	_on_bullet_timer_timeout(nota)
 
-func attack():
-	_on_bullet_timer_timeout()
-
-func _on_bullet_timer_timeout():
+func _on_bullet_timer_timeout(nota):
 	var EnemyAttack = $AnimatedSprite2D/EnemyAttack
 	EnemyAttack.start_sprite()
 	#var paint_tween = create_tween()
 	#await paint_tween.tween_property(self, "modulate", Color.RED, 0.2).finished
-	EnemyAttack.create_bullet()
+	EnemyAttack.create_bullet(true, nota)
 	EnemyAttack.stop_sprite()
 	#var return_tween = create_tween()
 	#return_tween.tween_property(self, "modulate", original_modulate, 0.1)
 	#restartBulletTimer()
+
+func allow_damage():
+	damageable = true
+
+func _take_damage(amount):
+	if damageable:
+		#if(invincible == true || is_dead == true):
+		#	return
+		
+		health -= amount
+		#healthbar.value = health;
+		
+		#damage_effects()
+		
+		#$HealthBar.removeHealth(amount)
+		
+		var player = get_tree().get_first_node_in_group("Player") as PlayerMain
+		player.set_trauma(amount * 0.20)
+		AudioManager.play_sound(AudioManager.ENEMY_HIT_DEFAULT, 0, 0, 0.6)
+		if(health <= 0):
+			die()
+
+func die():
+	queue_free()
+	emit_signal("die")
 
 #func restartBulletTimer():
 	##var my_random_number

@@ -9,9 +9,9 @@
 [ext_resource type="TileSet" uid="uid://b3n0bklwwny1b" path="res://Scenes/Levels/TileMap.tres" id="8_hltit"]
 [ext_resource type="Script" uid="uid://cbweubqqjc477" path="res://Scenes/Levels/TileMapScript.gd" id="9_f1ms8"]
 [ext_resource type="Texture2D" uid="uid://dyb5iqfj3tmwj" path="res://Art/Sprites/Light.png" id="10_sqdrl"]
-[ext_resource type="AudioStream" uid="uid://1ofxmgnftjme" path="res://Art/Audio/Music/Music 1/inspetorcombate.wav" id="11_4gu4l"]
+[ext_resource type="AudioStream" uid="uid://mg5hw3wbdvhp" path="res://Art/Audio/Music/Music 1/inspetorcombate_debug_2m05.wav" id="11_4gu4l"]
 [ext_resource type="PackedScene" uid="uid://b6xb8nhlqtuhf" path="res://Scenes/ScoreTracker.tscn" id="11_by6ro"]
-[ext_resource type="MidiResource" uid="uid://d1cuos8wifr8g" path="res://Art/Audio/Music/Music 1/tecladin.mid" id="12_2rcce"]
+[ext_resource type="MidiResource" uid="uid://bwg6kp7jot23n" path="res://Art/Audio/Music/Music 1/tecladin_debug_2m05.mid" id="12_4gu4l"]
 
 [node name="Scene_Root5" type="Node2D" unique_id=487730631]
 texture_filter = 1
@@ -22,25 +22,32 @@ next_scene = ExtResource("2_2rcce")
 [node name="Player" parent="." unique_id=1481920132 instance=ExtResource("3_ov75d")]
 z_index = 100
 position = Vector2(-40, 160)
+max_health = 1000
 zoom = 1.1
 remove_movement = true
+small_racket = true
+health = 1000
 
 [node name="Enemies" type="Node" parent="." unique_id=1163112662]
 
 [node name="Monitor" parent="Enemies" unique_id=930575811 instance=ExtResource("4_4gu4l")]
 unique_name_in_owner = true
-position = Vector2(8, -32)
+position = Vector2(-40, -80)
 
 [node name="Up" type="Node2D" parent="Enemies" unique_id=447580288]
-position = Vector2(-40, -88)
+unique_name_in_owner = true
+position = Vector2(-40, -91)
 
 [node name="Left" type="Node2D" parent="Enemies" unique_id=197378255]
-position = Vector2(-320, 168)
+unique_name_in_owner = true
+position = Vector2(-320, 179)
 
-[node name="Right" type="Node2D" parent="Enemies" unique_id=1116185001]
-position = Vector2(264, 168)
+[node name="Right" type="Node2D" parent="Enemies" unique_id=437316501]
+unique_name_in_owner = true
+position = Vector2(257, 179)
 
 [node name="Down" type="Node2D" parent="Enemies" unique_id=104670895]
+unique_name_in_owner = true
 position = Vector2(-40, 477)
 
 [node name="SceneSettings" parent="." unique_id=1539159785 instance=ExtResource("5_ljbkq")]
@@ -96,5 +103,6 @@ stream = ExtResource("11_4gu4l")
 autoplay = true
 
 [node name="MidiPlayer" type="MidiPlayer" parent="." unique_id=1086289992]
-midi = ExtResource("12_2rcce")
+midi = ExtResource("12_4gu4l")
 speed_scale = 1.25
+note_offset = 2.0

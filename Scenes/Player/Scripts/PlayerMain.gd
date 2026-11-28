@@ -18,6 +18,7 @@ class_name PlayerMain
 @export var remove_movement : bool = false
 @export var remove_vertical_movement : bool = false
 @export var disable_camera : bool = false
+@export var small_racket : bool = false
 
 @export var movespeed := int(180)
 @export var dash_max := int(280)
@@ -26,7 +27,7 @@ const DEATH_SCREEN = preload("res://Scenes/UI/LevelFail.tscn")
 
 var attacking = false
 var attackFrame = 0
-const attackFrames = 10
+var attackFrames = 10
 
 var hitInAttack = false
 var canAttack = true
@@ -41,6 +42,13 @@ func _ready():
 	$FSM/Moving.movespeed = movespeed
 	$FSM/Moving.dash_max = dash_max
 	
+	if small_racket:
+		%Hitboxes.scale.x = %Hitboxes.scale.x * 0.7
+		%Hitboxes.scale.y = %Hitboxes.scale.y * 0.7
+		%RacketPivot.scale.x = %RacketPivot.scale.x * 0.7
+		%RacketPivot.scale.y = %RacketPivot.scale.y * 0.7
+		attackFrames = 6
+	
 	$FSM/Idle.remove_movement = remove_movement
 	if disable_camera:
 		$Camera2D.enabled = false
@@ -50,6 +58,21 @@ func _ready():
 	
 	if (remove_racket):
 		racketPivot.visible = false
+
+func release():
+	%Hitboxes.scale.x = %Hitboxes.scale.x * 1.3
+	%Hitboxes.scale.y = %Hitboxes.scale.y * 1.3
+	%RacketPivot.scale.x = %RacketPivot.scale.x * 1.3
+	%RacketPivot.scale.y = %RacketPivot.scale.y * 1.3
+	attackFrames = 10
+	remove_movement = false
+	$FSM/Idle.remove_movement = false
+
+func change_movespeed(movespeed):
+	self.movespeed = movespeed
+	self.dash_max = movespeed + 100
+	$FSM/Moving.movespeed = movespeed
+	$FSM/Moving.dash_max = movespeed + 100
 
 func _physics_process(delta: float) -> void:
 	turn()
@@ -158,6 +181,9 @@ func _on_hitbox_body_entered(body):
 		hitInAttack = true
 		reflectBasketBall(body)
 	
+	if body is Monitor:
+		hitInAttack = true
+		body._take_damage(2)
 
 func set_trauma(amount):
 	$Camera2D.set_trauma(amount)
@@ -172,9 +198,19 @@ func reflectBullet(body):
 		body.converted = true
 		
 		if (body is Bullet):
-			AudioManager.play_sound(AudioManager.PLAYER_ATTACK_HIT, 4, -25)
+			if (body.has_nota):
+				var pitch = pitch_da_nota(body.nota)
+				AudioManager.play_sound(AudioManager.PLAYER_ATTACK_HIT, 0, -25, pitch)
+			else:
+				AudioManager.play_sound(AudioManager.PLAYER_ATTACK_HIT, 0, -25)
 		if (body is GiantBullet):
 			AudioManager.play_sound(AudioManager.PLAYER_ATTACK_HIT_GIANT_BALL, 4, -25)
+
+const NOTA_BASE = 40
+
+func pitch_da_nota(nota: int) -> float:
+	var semitons = posmod(nota - NOTA_BASE + 1, 12) - 1   # -1 a +10
+	return pow(2.0, semitons / 12.0)
 
 func reflectDisk(body):
 	var mouseVelocity = body.global_position.direction_to(getMousePos())

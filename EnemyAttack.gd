@@ -14,6 +14,7 @@ class_name EnemyAttack extends Node2D
 @export var wait_to_attack: float = 0
 @export var uid: float = 0
 @export var attack_from_sinal : bool = false
+@export var bullet_attack_speed : float = 180
 
 var parent : EnemyMain
 
@@ -66,11 +67,11 @@ func start_sprite():
 			$AnimatedSprite2D.scale.y = 1
 			$AnimatedSprite2D.play("basket")
 
-func create_bullet():
-	createBullet()
+func create_bullet(has_nota = false, nota = 0):
+	createBullet(has_nota, nota)
 	stop_sprite()
 
-func createBullet():
+func createBullet(has_nota = false, nota = 0):
 	if (random == true):
 		var randomResult = rng.randf_range(1,100)
 		if (randomResult >= 1 and randomResult < 85):
@@ -102,10 +103,10 @@ func createBullet():
 		max_balls_per_shot = 0
 		generateBullet(TYPE_BOWLING)
 	else:
-		generateBullet(enemy_type)
+		generateBullet(enemy_type, has_nota, nota)
 		
 
-func generateBullet(enemy_type2):
+func generateBullet(enemy_type2, has_nota = false, nota = 0):
 	#print("ATTACK ", uid)
 	if (enemy_type2 == TYPE_BOWLING):
 		generateBowlingBall()
@@ -114,7 +115,7 @@ func generateBullet(enemy_type2):
 	elif (enemy_type2 == TYPE_BASKET):
 		generateBasketBall()
 	else:
-		generateDefaultBall()
+		generateDefaultBall(has_nota, nota)
 
 func generateBasketBall():
 	var bullet = createBasketBall()
@@ -163,8 +164,10 @@ func createAngleBowling(left : int, up: int):
 	bowlingBall.offset_from_player = true
 	Global.game_controller.add_2d_scene_child(bowlingBall)
 
-func generateDefaultBall():
+func generateDefaultBall(has_nota = false, nota = 0):
 	var bullet = createBall()
+	bullet.has_nota = has_nota
+	bullet.nota = nota
 	bullet.entropy = entropy
 	Global.game_controller.add_2d_scene_child(bullet)
 	
@@ -190,6 +193,7 @@ func createBall() -> Bullet:
 	var bullet := BulletScene.instantiate() as Bullet
 	bullet.parryable = !unparriable
 	bullet.global_position = global_position
+	bullet.speed = bullet_attack_speed
 	bullet.set_as_top_level(true)
 	return bullet
 

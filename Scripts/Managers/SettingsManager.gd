@@ -24,7 +24,6 @@ func save_settings() -> void:
 	config.set_value("audio", "music", music_volume)
 	config.set_value("audio", "effects", effects_volume)
 	var err := config.save(SAVE_PATH)
-	print("WHAAAAAAAAAAA", err)
 	if err != OK:
 		push_warning("Falha ao salvar configurações: %s" % err)
 

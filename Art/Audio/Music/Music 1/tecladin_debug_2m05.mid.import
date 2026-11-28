@@ -1,0 +1,14 @@
+[remap]
+
+importer="com.nlaha.godotmidi"
+type="MidiResource"
+uid="uid://bwg6kp7jot23n"
+path="res://.godot/imported/tecladin_debug_2m05.mid-a6f5c8e77b0f4c613cfaa5ba07f602be.res"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/tecladin_debug_2m05.mid"
+dest_files=["res://.godot/imported/tecladin_debug_2m05.mid-a6f5c8e77b0f4c613cfaa5ba07f602be.res"]
+
+[params]
+

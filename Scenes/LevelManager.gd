@@ -146,7 +146,13 @@ const BANANOID = {
 	"index": 0,
 	"name": "Bananoid",
 	"scene": preload("res://Scenes/Levels/LevelList/Bananoid.tscn"),
-	"description": "Eu te amo.",
+	"description": "Parabéns! Você ganhou o jogo. Agora sim a diversão começa",
+}
+const BANANOID_SPACE_INVADER = {
+	"index": 0,
+	"name": "Bananoid - Space Invader",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidSpaceInvader.tscn"),
+	"description": "Pew",
 }
 const BANANOID_MINIGATO = {
 	"index": 0,
@@ -154,9 +160,20 @@ const BANANOID_MINIGATO = {
 	"scene": preload("res://Scenes/Levels/LevelList/BananoidMinigato.tscn"),
 	"description": "Eu te amo.",
 }
+const BANANOID_PERDA = {
+	"index": 0,
+	"name": "Bananoid - Perda",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidPerda.tscn"),
+	"description": "Isso é....",
+}
+const BANANOID_TRANSFORMICE = {
+	"index": 0,
+	"name": "Bananoid - Transformice",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidTransformice.tscn"),
+	"description": "Isso é....",
+}
 
 const GINASIOS: Array = [
-	#TUTORIAL_HOCKEY,
 	RITMO,
 	TUTORIAL_MAIOR,
 	TUTORIAL,
@@ -177,10 +194,12 @@ const GINASIOS: Array = [
 	BANDEIRA_TINTA,
 	TIMING,
 	SURVIVAL,
-	#RITMO_2,
 	MARATONA,
 	BOSS,
 	BANANOID,
+	BANANOID_SPACE_INVADER,
+	BANANOID_PERDA,
+	BANANOID_TRANSFORMICE,
 	BANANOID_MINIGATO
 ]
 

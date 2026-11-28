@@ -5,7 +5,6 @@
 [ext_resource type="AudioStream" uid="uid://cea4l7ffko281" path="res://Art/Audio/Music/Music 1/part1-32compassos-51s.wav" id="3_06oto"]
 [ext_resource type="AudioStream" uid="uid://dvs1lga2hes5y" path="res://Art/Audio/Music/inspetorcombate.mp3" id="3_occvc"]
 [ext_resource type="AudioStream" uid="uid://84gincswgeva" path="res://Art/Audio/Music/Music 1/part2-32compassos-51s.wav" id="4_n0sx1"]
-[ext_resource type="MidiResource" uid="uid://d1cuos8wifr8g" path="res://Art/Audio/Music/Music 1/tecladin.mid" id="6_n0sx1"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_emb0l"]
 stream_count = 2
@@ -36,6 +35,3 @@ stream = SubResource("AudioStreamSynchronized_emb0l")
 
 [node name="Music2" type="AudioStreamPlayer2D" parent="." unique_id=435275064]
 stream = ExtResource("3_occvc")
-
-[node name="MidiPlayer" type="MidiPlayer" parent="." unique_id=1889136176]
-midi = ExtResource("6_n0sx1")

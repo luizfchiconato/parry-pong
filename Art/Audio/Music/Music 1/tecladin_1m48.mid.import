@@ -1,0 +1,14 @@
+[remap]
+
+importer="com.nlaha.godotmidi"
+type="MidiResource"
+uid="uid://j7subxs2any3"
+path="res://.godot/imported/tecladin_1m48.mid-3b489cc0a7088e5b1ad38bad2500acb3.res"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/tecladin_1m48.mid"
+dest_files=["res://.godot/imported/tecladin_1m48.mid-3b489cc0a7088e5b1ad38bad2500acb3.res"]
+
+[params]
+

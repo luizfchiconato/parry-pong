@@ -10,6 +10,7 @@ var explodable = true
 var angle = 0
 var medium = false
 var parryable = true
+var stationary = true
 
 var explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(10, 14)
 
@@ -20,6 +21,8 @@ var Player = load("res://Scenes/Player/Player.tscn")
 const DAMAGE_LARGE_BULLET = 2
 const DAMAGE_SMALL_BULLET = 1
 
+var HockeyDiscScene = load("res://Scenes/Projectiles/HockeyDisc.tscn")
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	var player = get_tree().get_first_node_in_group("Player") as CharacterBody2D
@@ -28,28 +31,28 @@ func _ready():
 		##$CPUParticles2D.set_color("#000000")
 		#explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(3, 8)
 	
-	#if (velocity == Vector2.ZERO):
-		#var target_pos = player.global_position
-		##self.rotation = target_pos.angle()
-		#
-		#var x_entropy = 0
-		#var y_entropy = 0
-		#
-		#if (entropy == 0):
-			#x_entropy = RandomNumberGenerator.new().randf_range(-15, 15)
-			#y_entropy = RandomNumberGenerator.new().randf_range(-15, 15)
-			#
-		#if (entropy == 2):
-			#x_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
-			#y_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
-			#
-		#if (entropy == 3):
-			#x_entropy = RandomNumberGenerator.new().randf_range(-75, 75)
-			#y_entropy = RandomNumberGenerator.new().randf_range(-75, 75)
-		#
-		#var end_position = Vector2(target_pos.x + x_entropy, target_pos.y + y_entropy)
-		#velocity = self.global_position.direction_to(end_position)
-		#velocity = velocity.rotated(angle)
+	if (velocity == Vector2.ZERO and !stationary):
+		var target_pos = player.global_position
+		#self.rotation = target_pos.angle()
+		
+		var x_entropy = 0
+		var y_entropy = 0
+		
+		if (entropy == 0):
+			x_entropy = RandomNumberGenerator.new().randf_range(-15, 15)
+			y_entropy = RandomNumberGenerator.new().randf_range(-15, 15)
+			
+		if (entropy == 2):
+			x_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
+			y_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
+			
+		if (entropy == 3):
+			x_entropy = RandomNumberGenerator.new().randf_range(-75, 75)
+			y_entropy = RandomNumberGenerator.new().randf_range(-75, 75)
+		
+		var end_position = Vector2(target_pos.x + x_entropy, target_pos.y + y_entropy)
+		velocity = self.global_position.direction_to(end_position)
+		velocity = velocity.rotated(angle)
 
 func _physics_process(delta):
 	# self.global_position += velocity * speed * delta
@@ -65,12 +68,8 @@ func _physics_process(delta):
 			
 		
 		elif collider is TileMap and collider.name == "TileMapBananoid":
-			var hit_pos = collision.get_position() - collision.get_normal()
-			var cell = collider.local_to_map(collider.to_local(hit_pos))
-
-			collider.erase_cell(0, cell)
-			velocity = velocity.bounce(collision.get_normal())
-			AudioManager.play_sound(AudioManager.SELECT_UI, 0, 0)
+			var cell = _find_hit_cell(collider, collision.get_position(), collision.get_remainder())
+			process_cell(cell, collider, collision)
 				
 		elif (collider is EnemyMain):
 			var hit_chance
@@ -119,6 +118,75 @@ func _physics_process(delta):
 		$CPUParticles2D.set_color("#f82a2a")
 		#$CPUParticles2D.amount = $CPUParticles2D.amount * 4
 		$AnimatedSprite2D.play("default")
+
+func process_cell(cell, collider, collision):
+	if cell != null:
+		var atlas = collider.get_cell_atlas_coords(0, cell)
+		
+		# AMARELO: EXPLODE
+		if atlas.x == 1:
+			collider.erase_cell(0, cell) # prefiro não ter recursão infinita!
+			process_cell(Vector2(cell.x, cell.y + 1), collider, collision)
+			process_cell(Vector2(cell.x, cell.y - 1), collider, collision)
+			process_cell(Vector2(cell.x + 1, cell.y), collider, collision)
+			process_cell(Vector2(cell.x + 1, cell.y + 1), collider, collision)
+			process_cell(Vector2(cell.x + 1, cell.y - 1), collider, collision)
+			process_cell(Vector2(cell.x - 1, cell.y), collider, collision)
+			process_cell(Vector2(cell.x - 1, cell.y + 1), collider, collision)
+			process_cell(Vector2(cell.x - 1, cell.y - 1), collider, collision)
+		
+		# AZUL: ACELERA
+		if atlas.x == 4:
+			var player = get_tree().get_first_node_in_group("Player") as PlayerMain
+			player.change_movespeed(player.movespeed + 30)
+		
+		# ROSA: SPAWNA + 1 DISCO
+		if atlas.x == 5:
+			var disc = createDisc(collision.get_position())
+			disc.entropy = entropy
+			disc.stationary = false
+			Global.game_controller.add_2d_scene_child(disc)
+			
+			var disc2 = createDisc(Vector2(collision.get_position().x + 10, collision.get_position().y + 10))
+			disc2.entropy = entropy
+			disc2.stationary = false
+			Global.game_controller.add_2d_scene_child(disc2)
+		
+		collider.erase_cell(0, cell)
+	velocity = velocity.bounce(collision.get_normal())
+	AudioManager.play_sound(AudioManager.SELECT_UI, 0, 0)
+
+func createDisc(position) -> HockeyDisc:
+	var hockeyDisc := HockeyDiscScene.instantiate() as HockeyDisc
+	hockeyDisc.global_position = position
+	hockeyDisc.set_as_top_level(true)
+	hockeyDisc.scale.x = 1.0
+	hockeyDisc.scale.y = 1.0
+	return hockeyDisc
+
+func _find_hit_cell(tilemap: TileMap, world_pos: Vector2, travel: Vector2):
+	var local_pos = tilemap.to_local(world_pos)
+	var dir = tilemap.to_local(world_pos + travel) - local_pos
+	var probe = local_pos + dir.normalized() * 1.0
+	var cell = tilemap.local_to_map(probe)
+	if tilemap.get_cell_source_id(0, cell) != -1:
+		return cell
+	# a sonda caiu numa célula vazia: escolhe o tile mais perto do ponto de contato
+	var half = Vector2(tilemap.tile_set.tile_size) / 2.0
+	var best = null
+	var best_dist = INF
+	for x in range(-1, 2):
+		for y in range(-1, 2):
+			var c = tilemap.local_to_map(local_pos) + Vector2i(x, y)
+			if tilemap.get_cell_source_id(0, c) == -1:
+				continue
+			var tc = tilemap.map_to_local(c)
+			var d = Vector2(max(abs(local_pos.x - tc.x) - half.x, 0.0),
+				max(abs(local_pos.y - tc.y) - half.y, 0.0)).length()
+			if d < best_dist:
+				best_dist = d
+				best = c
+	return best
 
 #func _on_body_entered(body):
 #	if body.is_in_group("Player") and !converted:

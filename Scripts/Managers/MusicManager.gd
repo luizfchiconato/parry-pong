@@ -14,6 +14,10 @@ func play_music_1():
 		stream.set_sync_stream_volume(1, linear_to_db(0.0))
 		Global.game_controller.music.play()
 
+func stop_music_1():
+	if (Global.game_controller.music.playing):
+		Global.game_controller.music.stop()
+
 func restore_second_layer_volume():
 	var stream = Global.game_controller.music.stream
 	if stream.get_sync_stream_volume(1) > 0:

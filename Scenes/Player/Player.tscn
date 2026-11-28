@@ -530,9 +530,19 @@ scale = Vector2(0.6, 0.6)
 floor_stop_on_slope = false
 floor_block_on_wall = false
 script = ExtResource("1_y5oq4")
+max_health = null
+zoom = null
+remove_racket = null
+remove_movement = null
+remove_vertical_movement = null
+disable_camera = null
+small_racket = null
+movespeed = null
+dash_max = null
 sprite = NodePath("AnimatedSprite2D")
 healthbar = NodePath("Camera2D/ProgressBar")
 health = 8
+flipped_horizontal = null
 hit_particles = NodePath("hit_particle_blood")
 block_turn = true
 
@@ -562,6 +572,7 @@ position = Vector2(30, 10)
 rotation = 0.0
 
 [node name="Hitboxes" type="Node2D" parent="AnimatedSprite2D" unique_id=245025356]
+unique_name_in_owner = true
 position = Vector2(19.6667, 8.6667)
 scale = Vector2(0.666667, 0.666667)
 
@@ -587,6 +598,7 @@ disabled = true
 debug_color = Color(0, 0.6, 0.701961, 1)
 
 [node name="RacketPivot" type="Node2D" parent="AnimatedSprite2D" unique_id=223649823]
+unique_name_in_owner = true
 position = Vector2(16, 16)
 rotation = 1.56381
 

@@ -66,6 +66,8 @@ func _on_boss_damage(health):
 		change_to_phase_2()
 	if (health <= 48):
 		change_to_phase_3()
+	if (health <= 0):
+		finish_level()
 	for child in get_children():
 		for grandson in child.get_children():
 			if grandson is LifeRacket:

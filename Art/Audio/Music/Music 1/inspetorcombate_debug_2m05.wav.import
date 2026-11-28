@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://mg5hw3wbdvhp"
+path="res://.godot/imported/inspetorcombate_debug_2m05.wav-62871ffb5a929c2f480e2ea3114a8957.sample"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/inspetorcombate_debug_2m05.wav"
+dest_files=["res://.godot/imported/inspetorcombate_debug_2m05.wav-62871ffb5a929c2f480e2ea3114a8957.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
