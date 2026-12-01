@@ -166,11 +166,47 @@ const BANANOID_PERDA = {
 	"scene": preload("res://Scenes/Levels/LevelList/BananoidPerda.tscn"),
 	"description": "Isso é....",
 }
+const BANANOID_CHIIKAWA = {
+	"index": 0,
+	"name": "Bananoid - Chiikawa",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidChiikawa.tscn"),
+	"description": "",
+}
+const BANANOID_CEBOLINHA = {
+	"index": 0,
+	"name": "Bananoid - C********",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidCebolinha.tscn"),
+	"description": "Filho da puta",
+}
 const BANANOID_TRANSFORMICE = {
 	"index": 0,
 	"name": "Bananoid - Transformice",
 	"scene": preload("res://Scenes/Levels/LevelList/BananoidTransformice.tscn"),
-	"description": "Isso é....",
+	"description": "Queeeeeijo *-*",
+}
+const BANANOID_PUDIM = {
+	"index": 0,
+	"name": "Bananoid - Pudim",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidPudim.tscn"),
+	"description": "Queeeeeijo *-*",
+}
+const BANANOID_STICK_BUGGED = {
+	"index": 0,
+	"name": "Bananoid - S**** B*****",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidStickBugged.tscn"),
+	"description": "Seja",
+}
+const BANANOID_BANANA = {
+	"index": 0,
+	"name": "Bananoid - Banana",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidBanana.tscn"),
+	"description": "La ele kkk :p",
+}
+const BANANOID_HUGO_HOYAMA = {
+	"index": 0,
+	"name": "HUGO HOYAMA",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidBoss.tscn"),
+	"description": "Seja",
 }
 
 const GINASIOS: Array = [
@@ -199,8 +235,14 @@ const GINASIOS: Array = [
 	BANANOID,
 	BANANOID_SPACE_INVADER,
 	BANANOID_PERDA,
+	BANANOID_CEBOLINHA,
+	BANANOID_STICK_BUGGED,
+	BANANOID_MINIGATO,
+	BANANOID_PUDIM,
+	BANANOID_CHIIKAWA,
+	BANANOID_BANANA,
 	BANANOID_TRANSFORMICE,
-	BANANOID_MINIGATO
+	BANANOID_HUGO_HOYAMA
 ]
 
 var current_level_index : int = 0

@@ -1,5 +1,21 @@
 class_name Bananoid extends Stage
 
+enum BlockTypes {EXPLODE, SPEED, DISC, NONE = -1}
+@export var red:BlockTypes = BlockTypes.NONE
+@export var yellow:BlockTypes = BlockTypes.EXPLODE
+@export var green:BlockTypes = BlockTypes.NONE
+@export var cyan:BlockTypes = BlockTypes.DISC
+@export var blue:BlockTypes = BlockTypes.SPEED
+@export var pink:BlockTypes = BlockTypes.DISC
+@export var brown:BlockTypes = BlockTypes.NONE
+
+@export var white:BlockTypes = BlockTypes.NONE
+@export var gray1:BlockTypes = BlockTypes.NONE
+@export var gray2:BlockTypes = BlockTypes.NONE
+@export var gray3:BlockTypes = BlockTypes.NONE
+@export var orange:BlockTypes = BlockTypes.EXPLODE
+
+var disc_speed = 300
 
 # Called when the node enters the scene tree for the first time.
 #func _ready():

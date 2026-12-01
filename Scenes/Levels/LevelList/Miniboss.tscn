@@ -9,9 +9,9 @@
 [ext_resource type="TileSet" uid="uid://b3n0bklwwny1b" path="res://Scenes/Levels/TileMap.tres" id="8_hltit"]
 [ext_resource type="Script" uid="uid://cbweubqqjc477" path="res://Scenes/Levels/TileMapScript.gd" id="9_f1ms8"]
 [ext_resource type="Texture2D" uid="uid://dyb5iqfj3tmwj" path="res://Art/Sprites/Light.png" id="10_sqdrl"]
-[ext_resource type="AudioStream" uid="uid://mg5hw3wbdvhp" path="res://Art/Audio/Music/Music 1/inspetorcombate_debug_2m05.wav" id="11_4gu4l"]
+[ext_resource type="AudioStream" uid="uid://cse0o3j76cb1n" path="res://Art/Audio/Music/Music 1/inspetorcombate_1m48.wav" id="11_4gu4l"]
 [ext_resource type="PackedScene" uid="uid://b6xb8nhlqtuhf" path="res://Scenes/ScoreTracker.tscn" id="11_by6ro"]
-[ext_resource type="MidiResource" uid="uid://bwg6kp7jot23n" path="res://Art/Audio/Music/Music 1/tecladin_debug_2m05.mid" id="12_4gu4l"]
+[ext_resource type="MidiResource" uid="uid://j7subxs2any3" path="res://Art/Audio/Music/Music 1/tecladin_1m48.mid" id="12_4gu4l"]
 
 [node name="Scene_Root5" type="Node2D" unique_id=487730631]
 texture_filter = 1

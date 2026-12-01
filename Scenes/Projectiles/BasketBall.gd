@@ -267,8 +267,8 @@ func explode_wall():
 	createAngleBall(1, 0)
 	createAngleBall(0, 1)
 	createAngleBall(1, 1)
-	createAngleBall(0, 0)
-	createAngleBall(1, 0)
+	#createAngleBall(0, 0)
+	#createAngleBall(1, 0)
 	#createAngleBall(0, 1)
 	#createAngleBall(1, 1)
 

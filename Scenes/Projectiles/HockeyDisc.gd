@@ -23,10 +23,39 @@ const DAMAGE_SMALL_BULLET = 1
 
 var HockeyDiscScene = load("res://Scenes/Projectiles/HockeyDisc.tscn")
 
+var blocks : Dictionary = {
+	0: {},
+	1: {},
+	2: {},
+	3: {},
+	4: {},
+	5: {},
+	6: {}
+}
+
+var level
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	var player = get_tree().get_first_node_in_group("Player") as CharacterBody2D
 	$AnimatedSprite2D.play("default")
+	
+	await get_tree().process_frame
+	level = Global.game_controller.current_2d_scene as Bananoid
+	if level:
+		blocks[0][0] = level.red
+		blocks[1][0] = level.yellow
+		blocks[2][0] = level.green
+		blocks[3][0] = level.cyan
+		blocks[4][0] = level.blue
+		blocks[5][0] = level.pink
+		blocks[6][0] = level.brown
+		blocks[0][1] = level.white
+		blocks[1][1] = level.gray1
+		blocks[2][1] = level.gray2
+		blocks[3][1] = level.gray3
+		blocks[4][1] = level.orange
+	print(blocks)
 	#if (!parryable):
 		##$CPUParticles2D.set_color("#000000")
 		#explodingBulletsQuantity = RandomNumberGenerator.new().randf_range(3, 8)
@@ -56,6 +85,8 @@ func _ready():
 
 func _physics_process(delta):
 	# self.global_position += velocity * speed * delta
+	if (level):
+		speed = level.disc_speed
 	
 	var collision : KinematicCollision2D = move_and_collide(velocity * speed * delta)
 	if collision:
@@ -122,9 +153,14 @@ func _physics_process(delta):
 func process_cell(cell, collider, collision):
 	if cell != null:
 		var atlas = collider.get_cell_atlas_coords(0, cell)
+		print(atlas)
 		
-		# AMARELO: EXPLODE
-		if atlas.x == 1:
+		if (atlas.x == -1 or atlas.y == -1):
+			return
+
+		var blockType = blocks[atlas.x][atlas.y]
+		
+		if blockType == Bananoid.BlockTypes.EXPLODE:
 			collider.erase_cell(0, cell) # prefiro não ter recursão infinita!
 			process_cell(Vector2(cell.x, cell.y + 1), collider, collision)
 			process_cell(Vector2(cell.x, cell.y - 1), collider, collision)
@@ -134,27 +170,34 @@ func process_cell(cell, collider, collision):
 			process_cell(Vector2(cell.x - 1, cell.y), collider, collision)
 			process_cell(Vector2(cell.x - 1, cell.y + 1), collider, collision)
 			process_cell(Vector2(cell.x - 1, cell.y - 1), collider, collision)
+			process_cell(Vector2(cell.x, cell.y + 2), collider, collision)
+			process_cell(Vector2(cell.x, cell.y - 2), collider, collision)
+			process_cell(Vector2(cell.x + 2, cell.y), collider, collision)
+			process_cell(Vector2(cell.x - 2, cell.y), collider, collision)
 		
-		# AZUL: ACELERA
-		if atlas.x == 4:
+		if blockType == Bananoid.BlockTypes.DISC:
+			spawn_discs(collision)
+		
+		if blockType == Bananoid.BlockTypes.SPEED:
 			var player = get_tree().get_first_node_in_group("Player") as PlayerMain
-			player.change_movespeed(player.movespeed + 30)
-		
-		# ROSA: SPAWNA + 1 DISCO
-		if atlas.x == 5:
-			var disc = createDisc(collision.get_position())
-			disc.entropy = entropy
-			disc.stationary = false
-			Global.game_controller.add_2d_scene_child(disc)
-			
-			var disc2 = createDisc(Vector2(collision.get_position().x + 10, collision.get_position().y + 10))
-			disc2.entropy = entropy
-			disc2.stationary = false
-			Global.game_controller.add_2d_scene_child(disc2)
+			player.change_movespeed(player.movespeed + 40)
+			level = Global.game_controller.current_2d_scene as Bananoid
+			level.disc_speed = level.disc_speed + 20
 		
 		collider.erase_cell(0, cell)
 	velocity = velocity.bounce(collision.get_normal())
 	AudioManager.play_sound(AudioManager.SELECT_UI, 0, 0)
+
+func spawn_discs(collision):
+	var disc = createDisc(collision.get_position())
+	disc.entropy = entropy
+	disc.stationary = false
+	Global.game_controller.add_2d_scene_child(disc)
+	
+	var disc2 = createDisc(Vector2(collision.get_position().x + 10, collision.get_position().y + 10))
+	disc2.entropy = entropy
+	disc2.stationary = false
+	Global.game_controller.add_2d_scene_child(disc2)
 
 func createDisc(position) -> HockeyDisc:
 	var hockeyDisc := HockeyDiscScene.instantiate() as HockeyDisc
