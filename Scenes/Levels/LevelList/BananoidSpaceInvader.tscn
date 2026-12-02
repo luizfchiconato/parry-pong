@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bvg5dny32iw0x" path="res://Scenes/Player/Player.tscn" id="3_2ce53"]
 [ext_resource type="PackedScene" uid="uid://db7fo0h12g8cd" path="res://Scenes/Projectiles/HockeyDisc.tscn" id="4_dgcgw"]
 [ext_resource type="PackedScene" uid="uid://cx8kkqawojm0m" path="res://Scenes/SceneSettings.tscn" id="5_6x03g"]
-[ext_resource type="PackedScene" uid="uid://ckp2r52hlcfxn" path="res://Scenes/Npc_OfficeWorker/npc_officeworker_scene.tscn" id="6_pqsns"]
 [ext_resource type="TileSet" uid="uid://b3n0bklwwny1b" path="res://Scenes/Levels/TileMap.tres" id="7_m6i41"]
 [ext_resource type="Script" uid="uid://cbweubqqjc477" path="res://Scenes/Levels/TileMapScript.gd" id="8_2bsam"]
 [ext_resource type="Texture2D" uid="uid://cp17mgp66esk1" path="res://Art/Sprites/Bananoid-Sheet.png" id="9_mnxpe"]
@@ -91,10 +90,6 @@ shape = SubResource("RectangleShape2D_emb0l")
 [node name="SceneSettings" parent="." unique_id=1539159785 instance=ExtResource("5_6x03g")]
 
 [node name="Scene" type="Node" parent="." unique_id=1082413043]
-
-[node name="NPC" parent="Scene" unique_id=2000858729 instance=ExtResource("6_pqsns")]
-visible = false
-position = Vector2(-242, -43)
 
 [node name="TileMap" type="TileMap" parent="Scene" unique_id=167368564]
 z_index = -2

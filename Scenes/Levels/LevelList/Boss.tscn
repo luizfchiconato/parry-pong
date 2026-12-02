@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://68asdmjpuyue" path="res://Scenes/Enemy/Treinador.tscn" id="4_yag2f"]
 [ext_resource type="PackedScene" uid="uid://cx8kkqawojm0m" path="res://Scenes/SceneSettings.tscn" id="5_8sdrf"]
 [ext_resource type="PackedScene" uid="uid://bvt7e871e6jeg" path="res://Scenes/Enemy/Enemy.tscn" id="5_aouo1"]
-[ext_resource type="PackedScene" uid="uid://ckp2r52hlcfxn" path="res://Scenes/Npc_OfficeWorker/npc_officeworker_scene.tscn" id="6_a82ex"]
 [ext_resource type="PackedScene" uid="uid://bjfli5f0rssv4" path="res://Scenes/Items/LifeRacket.tscn" id="6_b1tfb"]
 [ext_resource type="PackedScene" uid="uid://bfpqtgstdafsp" path="res://Scenes/UI/HealthBarBoss.tscn" id="7_0uhxa"]
 [ext_resource type="TileSet" uid="uid://b3n0bklwwny1b" path="res://Scenes/Levels/TileMap.tres" id="8_bn872"]
@@ -250,10 +249,6 @@ position = Vector2(553, 56)
 
 [node name="Score_UI" parent="Scene" unique_id=718779400 instance=ExtResource("11_ikwtc")]
 visible = false
-
-[node name="NPC" parent="Scene" unique_id=63565232 instance=ExtResource("6_a82ex")]
-visible = false
-position = Vector2(-242, -43)
 
 [node name="TileMapBig" type="TileMap" parent="Scene" unique_id=1535277999]
 z_index = -2

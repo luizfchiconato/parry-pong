@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://bvg5dny32iw0x" path="res://Scenes/Player/Player.tscn" id="3_rbvin"]
 [ext_resource type="PackedScene" uid="uid://bvt7e871e6jeg" path="res://Scenes/Enemy/Enemy.tscn" id="4_6ouut"]
 [ext_resource type="PackedScene" uid="uid://cx8kkqawojm0m" path="res://Scenes/SceneSettings.tscn" id="5_6ni08"]
-[ext_resource type="PackedScene" uid="uid://ckp2r52hlcfxn" path="res://Scenes/Npc_OfficeWorker/npc_officeworker_scene.tscn" id="6_8o5ky"]
 [ext_resource type="TileSet" uid="uid://b3n0bklwwny1b" path="res://Scenes/Levels/TileMap.tres" id="8_nr2s8"]
 [ext_resource type="Script" uid="uid://cbweubqqjc477" path="res://Scenes/Levels/TileMapScript.gd" id="9_mxuim"]
 [ext_resource type="Texture2D" uid="uid://dyb5iqfj3tmwj" path="res://Art/Sprites/Light.png" id="10_f5s5g"]
@@ -90,10 +89,6 @@ hit_particles = NodePath("../Enemy6/HitParticles")
 [node name="SceneSettings" parent="." unique_id=550833934 instance=ExtResource("5_6ni08")]
 
 [node name="Scene" type="Node" parent="." unique_id=229820143]
-
-[node name="NPC" parent="Scene" unique_id=858069019 instance=ExtResource("6_8o5ky")]
-visible = false
-position = Vector2(-242, -43)
 
 [node name="TileMap" type="TileMap" parent="Scene" unique_id=467887782]
 z_index = -2
