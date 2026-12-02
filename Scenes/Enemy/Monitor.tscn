@@ -35,7 +35,3 @@ bullet_attack_speed = 120.0
 [node name="Body" type="CollisionShape2D" parent="." unique_id=1996330078]
 position = Vector2(-1, 3)
 shape = SubResource("RectangleShape2D_5o034")
-
-[node name="BulletTimer" type="Timer" parent="." unique_id=708017597]
-
-[connection signal="timeout" from="BulletTimer" to="." method="_on_bullet_timer_timeout"]

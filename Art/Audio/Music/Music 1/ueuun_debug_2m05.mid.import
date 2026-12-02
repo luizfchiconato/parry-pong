@@ -1,0 +1,14 @@
+[remap]
+
+importer="com.nlaha.godotmidi"
+type="MidiResource"
+uid="uid://cvkk4vlq0vybc"
+path="res://.godot/imported/ueuun_debug_2m05.mid-f8d4ef24b5d7a69cc90d2de698e7e4ef.res"
+
+[deps]
+
+source_file="res://Art/Audio/Music/Music 1/ueuun_debug_2m05.mid"
+dest_files=["res://.godot/imported/ueuun_debug_2m05.mid-f8d4ef24b5d7a69cc90d2de698e7e4ef.res"]
+
+[params]
+

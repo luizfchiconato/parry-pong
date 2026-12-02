@@ -22,6 +22,7 @@ class_name PlayerMain
 
 @export var movespeed := int(180)
 @export var dash_max := int(280)
+@export var upper_health_bar : bool = false
 
 const DEATH_SCREEN = preload("res://Scenes/UI/LevelFail.tscn")
 
@@ -41,6 +42,10 @@ var DAMAGE_PAINT = 2
 func _ready():
 	$FSM/Moving.movespeed = movespeed
 	$FSM/Moving.dash_max = dash_max
+	
+	if upper_health_bar:
+		%HealthBar.global_position.y = %HealthBar.global_position.y - 500
+		%HealthBar.modulate.a = 0.3
 	
 	if small_racket:
 		%Hitboxes.scale.x = %Hitboxes.scale.x * 0.7

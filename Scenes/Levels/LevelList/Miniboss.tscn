@@ -9,9 +9,10 @@
 [ext_resource type="TileSet" uid="uid://b3n0bklwwny1b" path="res://Scenes/Levels/TileMap.tres" id="8_hltit"]
 [ext_resource type="Script" uid="uid://cbweubqqjc477" path="res://Scenes/Levels/TileMapScript.gd" id="9_f1ms8"]
 [ext_resource type="Texture2D" uid="uid://dyb5iqfj3tmwj" path="res://Art/Sprites/Light.png" id="10_sqdrl"]
-[ext_resource type="AudioStream" uid="uid://cse0o3j76cb1n" path="res://Art/Audio/Music/Music 1/inspetorcombate_1m48.wav" id="11_4gu4l"]
+[ext_resource type="AudioStream" uid="uid://mg5hw3wbdvhp" path="res://Art/Audio/Music/Music 1/inspetorcombate_debug_2m05.wav" id="11_4gu4l"]
 [ext_resource type="PackedScene" uid="uid://b6xb8nhlqtuhf" path="res://Scenes/ScoreTracker.tscn" id="11_by6ro"]
-[ext_resource type="MidiResource" uid="uid://j7subxs2any3" path="res://Art/Audio/Music/Music 1/tecladin_1m48.mid" id="12_4gu4l"]
+[ext_resource type="MidiResource" uid="uid://bwg6kp7jot23n" path="res://Art/Audio/Music/Music 1/tecladin_debug_2m05.mid" id="12_4gu4l"]
+[ext_resource type="MidiResource" uid="uid://cvkk4vlq0vybc" path="res://Art/Audio/Music/Music 1/ueuun_debug_2m05.mid" id="13_2rcce"]
 
 [node name="Scene_Root5" type="Node2D" unique_id=487730631]
 texture_filter = 1
@@ -23,7 +24,6 @@ next_scene = ExtResource("2_2rcce")
 z_index = 100
 position = Vector2(-40, 160)
 max_health = 1000
-zoom = 1.1
 remove_movement = true
 small_racket = true
 health = 1000
@@ -105,4 +105,14 @@ autoplay = true
 [node name="MidiPlayer" type="MidiPlayer" parent="." unique_id=1086289992]
 midi = ExtResource("12_4gu4l")
 speed_scale = 1.25
-note_offset = 2.0
+note_offset = 1.5
+
+[node name="MidiPlayerBowling" type="MidiPlayer" parent="." unique_id=1199126164]
+midi = ExtResource("13_2rcce")
+speed_scale = 1.25
+unique_name_in_owner = true
+
+[node name="BowlingTimer" type="Timer" parent="." unique_id=1879716133]
+wait_time = 1.5
+
+[connection signal="timeout" from="BowlingTimer" to="." method="_on_bowling_timer_timeout"]

@@ -208,6 +208,12 @@ const BANANOID_HUGO_HOYAMA = {
 	"scene": preload("res://Scenes/Levels/LevelList/BananoidBoss.tscn"),
 	"description": "Seja",
 }
+const BANANOID_CACHORRO = {
+	"index": 0,
+	"name": "Bananoid - Chorro",
+	"scene": preload("res://Scenes/Levels/LevelList/BananoidCachorro.tscn"),
+	"description": "Pançudo",
+}
 
 const GINASIOS: Array = [
 	RITMO,
@@ -236,10 +242,10 @@ const GINASIOS: Array = [
 	BANANOID_SPACE_INVADER,
 	BANANOID_PERDA,
 	BANANOID_CEBOLINHA,
-	BANANOID_STICK_BUGGED,
-	BANANOID_MINIGATO,
 	BANANOID_PUDIM,
-	BANANOID_CHIIKAWA,
+	BANANOID_MINIGATO,
+	BANANOID_CACHORRO,
+	BANANOID_STICK_BUGGED,
 	BANANOID_BANANA,
 	BANANOID_TRANSFORMICE,
 	BANANOID_HUGO_HOYAMA

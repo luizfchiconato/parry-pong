@@ -132,8 +132,9 @@ func createBasketBall() -> BasketBall:
 	basketBall.parent_enemy = parent
 	return basketBall
 
-func generateBowlingBall():
+func generateBowlingBall(duration = 1.5):
 	var bullet = createBowlingBall()
+	bullet.duration = duration
 	Global.game_controller.add_2d_scene_child(bullet)
 	
 	if (min_balls_per_shot == 1):
@@ -148,6 +149,8 @@ func generateBowlingBall():
 
 func createBowlingBall() -> BowlingBall:
 	var bowlingBall := BowlingBall.instantiate() as BowlingBall
+	if (entropy == 1):
+		bowlingBall.entropy = false
 	if (throw_balloon == true):
 		bowlingBall.type = 1
 	bowlingBall.global_position = global_position

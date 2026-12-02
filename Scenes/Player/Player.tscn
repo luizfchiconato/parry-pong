@@ -530,19 +530,9 @@ scale = Vector2(0.6, 0.6)
 floor_stop_on_slope = false
 floor_block_on_wall = false
 script = ExtResource("1_y5oq4")
-max_health = null
-zoom = null
-remove_racket = null
-remove_movement = null
-remove_vertical_movement = null
-disable_camera = null
-small_racket = null
-movespeed = null
-dash_max = null
 sprite = NodePath("AnimatedSprite2D")
 healthbar = NodePath("Camera2D/ProgressBar")
 health = 8
-flipped_horizontal = null
 hit_particles = NodePath("hit_particle_blood")
 block_turn = true
 
@@ -782,6 +772,7 @@ offset_right = 696.0
 offset_bottom = 294.0
 
 [node name="HealthBar" parent="CanvasLayer/Control" unique_id=695251337 instance=ExtResource("37_c8lyp")]
+unique_name_in_owner = true
 position = Vector2(-466, 326)
 scale = Vector2(2.5, 2.5)
 max_health = 8

@@ -9,6 +9,7 @@ var previousConverted = false
 var explodable = true
 var can_deflect = false
 var parryable = true
+var entropy = true
 
 var explodingBowlingBallsQuantity = 10
 
@@ -89,8 +90,12 @@ func _ready():
 				target_pos = Vector2(player.global_position.x + 110, player.global_position.y + 110)
 		self.rotation = target_pos.angle()
 		
-		var x_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
-		var y_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
+		var x_entropy = 0
+		var y_entropy = 0
+		
+		if entropy:
+			x_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
+			y_entropy = RandomNumberGenerator.new().randf_range(-50, 50)
 		
 		initial_position = self.global_position
 		end_position = Vector2(target_pos.x + x_entropy, target_pos.y + y_entropy)

@@ -35,6 +35,10 @@ func _process(delta):
 func attack(nota):
 	_on_bullet_timer_timeout(nota)
 
+func attack_bowling(nota):
+	var EnemyAttack = $AnimatedSprite2D/EnemyAttack
+	var bowling = EnemyAttack.generateBowlingBall(1.6)
+
 func _on_bullet_timer_timeout(nota):
 	var EnemyAttack = $AnimatedSprite2D/EnemyAttack
 	EnemyAttack.start_sprite()
