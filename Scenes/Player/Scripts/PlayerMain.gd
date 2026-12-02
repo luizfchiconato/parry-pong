@@ -44,8 +44,7 @@ func _ready():
 	$FSM/Moving.dash_max = dash_max
 	
 	if upper_health_bar:
-		%HealthBar.global_position.y = %HealthBar.global_position.y - 500
-		%HealthBar.modulate.a = 0.3
+		activate_upper_bar()
 	
 	if small_racket:
 		%Hitboxes.scale.x = %Hitboxes.scale.x * 0.7
@@ -63,6 +62,13 @@ func _ready():
 	
 	if (remove_racket):
 		racketPivot.visible = false
+
+func activate_upper_bar():
+	#%HealthBar.global_position.y = %HealthBar.global_position.y - 500
+	%HealthBar.global_position.x = %HealthBar.global_position.x - 50
+	%HealthBar.modulate.a = 0.3
+	%HealthBar.scale.x = 1.5
+	%HealthBar.scale.y = 1.5
 
 func release():
 	%Hitboxes.scale.x = %Hitboxes.scale.x * 1.3

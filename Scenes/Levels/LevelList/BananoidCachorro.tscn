@@ -51,7 +51,7 @@ texture_region_size = Vector2i(15, 14)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_5jryq")
 
-[node name="Scene_Root5" type="Node2D" unique_id=487730631]
+[node name="Scene_Root9" type="Node2D" unique_id=487730631]
 texture_filter = 1
 scale = Vector2(2, 2)
 script = ExtResource("1_tjm5c")
@@ -68,7 +68,8 @@ position = Vector2(-24, 192)
 zoom = 1.1
 remove_vertical_movement = true
 disable_camera = true
-upper_health_bar = true
+movespeed = 360
+dash_max = 460
 
 [node name="Enemies" type="Node" parent="." unique_id=1163112662]
 

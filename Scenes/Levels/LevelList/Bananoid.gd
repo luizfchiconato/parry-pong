@@ -18,8 +18,10 @@ enum BlockTypes {EXPLODE, SPEED, DISC, NONE = -1}
 var disc_speed = 300
 
 # Called when the node enters the scene tree for the first time.
-#func _ready():
-	#pass # Replace with function body.
+func _ready():
+	$Player.change_movespeed(360)
+	$Player.activate_upper_bar()
+	super()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

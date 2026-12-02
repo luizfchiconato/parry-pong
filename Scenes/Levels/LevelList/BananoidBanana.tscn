@@ -67,6 +67,8 @@ position = Vector2(-24, 192)
 zoom = 1.1
 remove_vertical_movement = true
 disable_camera = true
+movespeed = 360
+dash_max = 460
 
 [node name="Enemies" type="Node" parent="." unique_id=1163112662]
 
